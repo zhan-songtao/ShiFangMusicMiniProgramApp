@@ -1,0 +1,44 @@
+.splash {
+  min-height: 100vh; background: #F8F9FA;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+
+.main { display: flex; flex-direction: column; align-items: center; }
+
+.logo {
+  width: 120rpx; height: 120rpx; border-radius: 28rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0,0,0,0.08);
+  animation: breathe 2s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.05); opacity: 0.85; }
+}
+
+.brand {
+  font-size: 52rpx; font-weight: 800; color: #222;
+  margin-top: 32rpx; letter-spacing: 6rpx;
+}
+
+.slogan {
+  font-size: 26rpx; color: #999; margin-top: 12rpx;
+  letter-spacing: 2rpx;
+}
+
+.loading-row {
+  position: absolute; bottom: 120rpx;
+  display: flex; gap: 8rpx;
+}
+
+.dot {
+  font-size: 48rpx; color: #D9FF37; font-weight: 700;
+  animation: blink 1.4s ease-in-out infinite;
+}
+.dot:nth-child(2) { animation-delay: 0.2s; }
+.dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes blink {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}

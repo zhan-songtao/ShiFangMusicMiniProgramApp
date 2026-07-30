@@ -1,0 +1,39 @@
+<!-- announcement.wxml -->
+<view class="container" style="--background-color: {{theme === 'dark' ? '#1a1a1a' : '#F7F8FA'}}; --card-background: {{theme === 'dark' ? '#2a2a2a' : '#ffffff'}}; --border-color: {{theme === 'dark' ? '#444444' : '#EEEEEE'}}; --text-color: {{theme === 'dark' ? '#ffffff' : '#1F2329'}}; --secondary-text: {{theme === 'dark' ? '#94A3B8' : '#4E5969'}}; --tertiary-text: {{theme === 'dark' ? '#94A3B8' : '#86909C'}}; --item-hover: {{theme === 'dark' ? '#3a3a3a' : '#f5f5f5'}};">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-input-wrapper">
+      <image class="search-icon" src="/images/icons/search.png"></image>
+      <input 
+        class="search-input" 
+        placeholder="搜索标题" 
+        value="{{searchKeyword}}" 
+        bindinput="onSearchInput"
+        bindconfirm="doSearch"
+      />
+    </view>
+  </view>
+
+  <!-- 公告列表 -->
+  <view class="announcement-list">
+    <!-- 空状态 -->
+    <view wx:if="{{announcements.length === 0}}" class="empty-state">
+      <text class="empty-text">暂无记录哦~</text>
+    </view>
+
+    <!-- 公告项列表 -->
+    <view 
+      wx:for="{{announcements}}" 
+      wx:key="id" 
+      class="announcement-item"
+      data-id="{{item.id}}"
+      bindtap="onAnnouncementClick"
+    >
+      <view class="announcement-header">
+        <text class="announcement-title">{{item.title}}</text>
+        <text class="announcement-date">{{item.date}}</text>
+      </view>
+      <text class="announcement-content">{{item.content}}</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,120 @@
+<view class="page-dark">
+  <view class="brand-header">
+    <text class="header-title">审核中心</text>
+  </view>
+
+  <view class="tab-bar">
+    <view class="tab {{activeTab==='realname'?'active':''}}" bindtap="switchTab" data-tab="realname">实人认证<text class="tab-badge" wx:if="{{badges.rn}}">{{badges.rn}}</text></view>
+    <view class="tab {{activeTab==='organizer'?'active':''}}" bindtap="switchTab" data-tab="organizer">主理人入驻<text class="tab-badge" wx:if="{{badges.org}}">{{badges.org}}</text></view>
+    <view class="tab {{activeTab==='activity'?'active':''}}" bindtap="switchTab" data-tab="activity">活动审核<text class="tab-badge" wx:if="{{badges.act}}">{{badges.act}}</text></view>
+    <view class="tab {{activeTab==='logs'?'active':''}}" bindtap="switchTab" data-tab="logs">审核记录</view>
+  </view>
+
+  <view class="stats-row" wx:if="{{activeTab !== 'logs'}}">
+    <view class="stat"><text class="sn">{{stats.pending}}</text><text class="sl">待审核</text></view>
+    <view class="stat"><text class="sn green">{{stats.approved}}</text><text class="sl">已通过</text></view>
+    <view class="stat"><text class="sn red">{{stats.rejected}}</text><text class="sl">已驳回</text></view>
+    <view class="stat"><text class="sn">{{stats.total}}</text><text class="sl">累计</text></view>
+  </view>
+  <view class="stats-row" wx:if="{{activeTab === 'logs'}}">
+    <view class="stat"><text class="sn">{{logsTotal}}</text><text class="sl">总记录</text></view>
+  </view>
+
+  <view class="bar">
+    <view class="search-box"><text class="si">⌕</text><input class="si-in" placeholder="搜索" value="{{keyword}}" bindinput="onSearch" bindconfirm="doSearch"/></view>
+    <view class="filter-row" wx:if="{{activeTab !== 'logs'}}">
+      <text class="ft {{filterStatus===''?'on':''}}" bindtap="onFilter" data-status="">全部</text>
+      <text class="ft {{filterStatus==='pending'?'on':''}}" bindtap="onFilter" data-status="pending">待审核</text>
+      <text class="ft {{filterStatus==='approved'?'on':''}}" bindtap="onFilter" data-status="approved">已通过</text>
+      <text class="ft {{filterStatus==='rejected'?'on':''}}" bindtap="onFilter" data-status="rejected">已驳回</text>
+    </view>
+  </view>
+
+  <scroll-view wx:if="{{activeTab !== 'logs'}}" scroll-y class="list" enhanced show-scrollbar="{{false}}">
+    <view wx:if="{{loading}}" class="loading-row"><text>加载中...</text></view>
+    <view wx:elif="{{!loading && list.length===0}}" class="empty-row"><text>暂无数据</text></view>
+    <view wx:if="{{!loading && list.length>0}}" class="card" wx:for="{{list}}" wx:key="_id" bindtap="onViewDetail" data-id="{{item._id}}">
+      <view class="c-left">
+        <image class="c-avatar" src="{{item.userInfo.avatarUrl || '/images/logo.png'}}" mode="aspectFill"/>
+        <view class="c-info">
+          <text class="c-name">{{activeTab==='realname'?item.realName:activeTab==='activity'?item.title:item.name}}</text>
+          <text class="c-sub">{{activeTab==='activity'?(item.location||'')+' · '+(item.date||''):(item.openid||item.uid||'')+' · '+(item.submitTime||item.createTime)}}</text>
+        </view>
+      </view>
+      <view class="c-status {{item.auditStatus||item.status}}">{{(item.auditStatus||item.status)==='pending'?'待审核':(item.auditStatus||item.status)==='approved'?'已通过':(item.auditStatus||item.status)==='rejected'?'已驳回':(item.auditStatus||item.status)==='banned'?'已禁止':(item.auditStatus||item.status)}}</view>
+    </view>
+    <view class="bottom-pad"></view>
+  </scroll-view>
+
+  <scroll-view wx:if="{{activeTab === 'logs'}}" scroll-y class="list" enhanced show-scrollbar="{{false}}">
+    <view wx:if="{{loading}}" class="loading-row"><text>加载中...</text></view>
+    <view wx:elif="{{!loading && logs.length===0}}" class="empty-row"><text>暂无记录</text></view>
+    <view wx:if="{{!loading && logs.length>0}}" class="card" wx:for="{{logs}}" wx:key="_id">
+      <view class="c-left">
+        <text class="c-name">{{item.type==='realname'?'实人认证':item.type==='organizer'?'主理人入驻':item.type}}</text>
+        <text class="c-sub">{{item.operator}} · {{item.createTime}}</text>
+      </view>
+      <view class="c-status {{item.result}}">{{item.result==='approved'?'通过':'驳回'}}</view>
+    </view>
+    <view class="bottom-pad"></view>
+  </scroll-view>
+
+  <view class="sheet-mask" wx:if="{{showDetail}}" bindtap="closeDetail">
+    <view class="sheet" catchtap="">
+      <view class="sheet-handle"></view>
+      <view class="sh-top">
+        <text class="sh-title">审核详情</text>
+        <text class="sh-close" bindtap="closeDetail">✕</text>
+      </view>
+      <scroll-view scroll-y class="sh-body" enhanced show-scrollbar="{{false}}">
+        <!-- Realname card -->
+        <view class="detail-card" wx:if="{{activeTab==='realname'}}">
+          <text class="dc-section-title">用户信息</text>
+          <view class="dc-field"><text class="dc-label">姓名</text><text class="dc-value">{{detailData.realName}}</text></view>
+          <view class="dc-field"><text class="dc-label">身份证</text><text class="dc-value mono">{{detailData.idCard}}</text></view>
+          <view class="dc-field last"><text class="dc-label">UID</text><text class="dc-value mono">{{detailData.uid}}</text></view>
+        </view>
+        <!-- Organizer card 1: Basic Info -->
+        <view class="detail-card" wx:if="{{activeTab==='organizer'}}">
+          <text class="dc-section-title">基础信息</text>
+          <view class="dc-field"><text class="dc-label">主理人名称</text><text class="dc-value">{{detailData.name}}</text></view>
+          <view class="dc-field"><text class="dc-label">个人简介</text><text class="dc-value">{{detailData.intro || '未填写'}}</text></view>
+          <view class="dc-field last"><text class="dc-label">OpenID</text><text class="dc-value mono">{{detailData.openid || detailData.uid || '-'}}</text></view>
+        </view>
+        <!-- Organizer card 2: Bank -->
+        <view class="detail-card" wx:if="{{activeTab==='organizer'}}">
+          <text class="dc-section-title">收款信息</text>
+          <view class="dc-field"><text class="dc-label">开户名称</text><text class="dc-value">{{detailData.bankHolder || '-'}}</text></view>
+          <view class="dc-field"><text class="dc-label">银行卡号</text><text class="dc-value mono">{{detailData.bankAccount || '-'}}</text></view>
+          <view class="dc-field last"><text class="dc-label">开户银行</text><text class="dc-value">{{detailData.bankName || '-'}}</text></view>
+        </view>
+        <!-- Organizer card 3: Proof -->
+        <view class="detail-card" wx:if="{{activeTab==='organizer' && detailData.proofImages && detailData.proofImages.length>0}}">
+          <text class="dc-section-title">能力证明 · {{detailData.proofImages.length}}张</text>
+          <view class="img-row">
+            <image class="img-preview" wx:for="{{detailData.proofImages}}" wx:key="index" src="{{item}}" mode="aspectFill" catchtap="previewImage" data-url="{{item}}"/>
+          </view>
+        </view>
+        <!-- Review card -->
+        <view class="detail-card">
+          <text class="dc-section-title">审核操作</text>
+          <view class="action-row">
+            <view class="act-btn {{reviewAction==='approved'?'on':''}}" catchtap="selectAction" data-action="approved" wx:if="{{!(activeTab==='activity' && detailData.auditStatus==='approved')}}">✓ 通过</view>
+            <view class="act-btn reject {{reviewAction==='rejected'?'on':''}}" catchtap="selectAction" data-action="rejected">✕ 驳回</view>
+            <view class="act-btn ban" catchtap="banActivity" wx:if="{{activeTab==='activity' && detailData.auditStatus==='approved'}}">禁止展示</view>
+          </view>
+          <view class="reason-section" wx:if="{{reviewAction==='rejected'}}">
+            <text class="reason-title">驳回原因（必填，至少2字）</text>
+            <view class="reason-grid">
+              <text class="reason-tag {{reviewReason===item?'on':''}}" wx:for="{{reviewReasons}}" wx:key="index" catchtap="selectReason" data-reason="{{item}}">{{item}}</text>
+            </view>
+            <input class="reason-input" placeholder="补充说明..." value="{{reviewReason}}" bindinput="onReasonInput"/>
+          </view>
+        </view>
+      </scroll-view>
+      <view class="sh-foot">
+        <button class="submit-btn {{canSubmit ? 'active' : ''}}" bindtap="submitReview" disabled="{{!canSubmit}}">提交审核</button>
+      </view>
+    </view>
+  </view>
+</view>

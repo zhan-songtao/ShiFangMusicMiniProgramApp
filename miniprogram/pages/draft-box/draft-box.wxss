@@ -1,0 +1,28 @@
+.page { min-height: 100vh; background: #F7F8FA; display: flex; flex-direction: column; }
+.nav { display: flex; align-items: center; padding: 20rpx 20rpx; background: #fff; box-sizing: border-box; }
+.nav-back { width: 56rpx; height: 56rpx; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
+.nav-back text { font-size: 44rpx; color: #222; font-weight: 300; }
+.nav-title { flex: 1; font-size: 34rpx; font-weight: 700; color: #222; text-align: center; }
+.nav-spacer { width: 56rpx; }
+
+.loading { display: flex; align-items: center; justify-content: center; padding: 200rpx 0; color: #999; }
+.empty { display: flex; flex-direction: column; align-items: center; padding: 200rpx 0; }
+.empty-icon { font-size: 80rpx; margin-bottom: 16rpx; opacity: 0.3; }
+.empty-text { font-size: 28rpx; color: #666; }
+
+.list { flex: 1; padding: 16rpx 24rpx; box-sizing: border-box; }
+.card { background: #fff; border-radius: 20rpx; padding: 20rpx; margin-bottom: 16rpx; display: flex; box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.03); box-sizing: border-box; }
+.card-img { width: 120rpx; height: 120rpx; border-radius: 12rpx; background: #eee; flex-shrink: 0; }
+.card-body { flex: 1; margin-left: 16rpx; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
+.card-title { font-size: 28rpx; font-weight: 700; color: #222; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 4rpx; }
+.card-meta { font-size: 22rpx; color: #999; display: block; margin-bottom: 2rpx; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.progress { display: flex; align-items: center; gap: 8rpx; margin-top: 6rpx; }
+.progress-bar { flex: 1; height: 8rpx; background: #eee; border-radius: 4rpx; overflow: hidden; }
+.progress-fill { height: 100%; background: #D9FF37; border-radius: 4rpx; }
+.progress-text { font-size: 20rpx; color: #D9FF37; font-weight: 600; width: 50rpx; text-align: right; }
+.card-actions { display: flex; flex-direction: column; gap: 8rpx; justify-content: center; margin-left: 12rpx; flex-shrink: 0; }
+.act { font-size: 22rpx; padding: 6rpx 14rpx; border-radius: 8rpx; text-align: center; }
+.act.edit { background: rgba(217,255,55,0.12); color: #8a9a20; }
+.act.del { background: rgba(255,107,107,0.08); color: #ff6b6b; }
+
+.bottom-pad { height: 40rpx; }

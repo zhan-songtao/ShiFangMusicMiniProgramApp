@@ -1,0 +1,71 @@
+.page { min-height: 100vh; background: var(--color-bg, #F7F8FA); display: flex; flex-direction: column; }
+.nav { display: flex; align-items: center; padding: 20rpx 20rpx; background: var(--color-card, #fff); box-sizing: border-box; }
+.nav-back { width: 56rpx; height: 56rpx; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
+.nav-back text { font-size: 44rpx; color: var(--color-title, #1F2329); font-weight: 300; }
+.nav-title { flex: 1; font-size: 34rpx; font-weight: 700; color: var(--color-title, #1F2329); text-align: center; }
+.nav-spacer { width: 56rpx; }
+
+/* Filter */
+.filter-bar { display: flex; padding: 16rpx 24rpx; gap: 12rpx; background: var(--color-bg, #F7F8FA); }
+.filter-tab { padding: 10rpx 24rpx; border-radius: 24rpx; font-size: 24rpx; color: var(--color-secondary, #86909C); background: var(--color-card, #fff); }
+.filter-tab.active { background: var(--color-brand, #D9FF2F); color: #1F2329; font-weight: 600; }
+
+/* States */
+.state { display: flex; flex-direction: column; align-items: center; padding-top: 50vh; }
+.spinner { width: 52rpx; height: 52rpx; border: 4rpx solid var(--border-color, #eee); border-top-color: var(--color-brand, #D9FF2F); border-radius: 50%; animation: spin 0.7s linear infinite; margin-bottom: 16rpx; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.empty-icon { font-size: 80rpx; opacity: 0.3; margin-bottom: 16rpx; }
+.empty-text { font-size: 28rpx; color: var(--color-secondary, #86909C); }
+
+/* List */
+.list { flex: 1; padding: 20rpx 32rpx; }
+
+/* Timeline */
+.timeline-item { position: relative; padding-left: 48rpx; padding-bottom: 32rpx; }
+.timeline-item:last-child { padding-bottom: 0; }
+.tl-dot { position: absolute; left: 8rpx; top: 28rpx; width: 24rpx; height: 24rpx; border-radius: 50%; background: #ddd; border: 4rpx solid var(--color-card, #fff); z-index: 2; box-sizing: border-box; }
+.tl-dot.pending { background: #FA8C16; }
+.tl-dot.approved { background: #52c41a; }
+.tl-dot.rejected { background: #F53F3F; }
+.tl-dot.withdrawn { background: #999; }
+.tl-line { position: absolute; left: 19rpx; top: 52rpx; width: 2rpx; bottom: 0; background: #e8e8e8; z-index: 1; }
+
+/* Card */
+.tl-card { background: var(--color-card, #fff); border-radius: var(--radius-card, 20rpx); box-shadow: var(--shadow-card, 0 2rpx 12rpx rgba(0,0,0,0.04)); overflow: hidden; }
+.card-header { display: flex; justify-content: space-between; align-items: center; padding: 20rpx 24rpx 0; }
+.card-type { font-size: 22rpx; padding: 4rpx 14rpx; border-radius: 8rpx; font-weight: 600; }
+.card-type.organizer { background: rgba(217,255,47,0.12); color: #8a9a20; }
+.card-type.realname { background: rgba(24,144,255,0.1); color: #1890ff; }
+.card-status { font-size: 22rpx; padding: 4rpx 14rpx; border-radius: 8rpx; font-weight: 600; }
+.card-status.pending { background: #FFF7E8; color: #FA8C16; }
+.card-status.approved { background: #E8FFEA; color: #00B42A; }
+.card-status.rejected { background: #FFECE8; color: #F53F3F; }
+.card-status.withdrawn { background: #F5F5F5; color: #999; }
+
+.card-body { padding: 16rpx 24rpx; }
+.card-row { display: flex; justify-content: space-between; padding: 10rpx 0; gap: 16rpx; }
+.card-label { font-size: 24rpx; color: var(--color-secondary, #86909C); flex-shrink: 0; }
+.card-val { font-size: 24rpx; color: var(--color-title, #1F2329); text-align: right; flex: 1; min-width: 0; }
+.card-val.reject { color: #F53F3F; }
+
+.card-foot { padding: 0 24rpx 20rpx; text-align: right; }
+.detail-link { font-size: 24rpx; color: var(--color-brand, #8a9a20); font-weight: 600; }
+
+.bottom-pad { height: 40rpx; }
+
+/* Dark mode */
+.dark-mode { background: #0F1419; }
+.dark-mode .nav { background: #1A1F2E; border-bottom: 1rpx solid rgba(255,255,255,0.05); }
+.dark-mode .nav-back text { color: #fff; }
+.dark-mode .nav-title { color: #fff; }
+.dark-mode .filter-bar { background: #0F1419; }
+.dark-mode .filter-tab { background: #1A1F2E; color: #94A3B8; }
+.dark-mode .filter-tab.active { background: #D9FF2F; color: #1F2329; }
+.dark-mode .tl-card { background: #1A1F2E; }
+.dark-mode .tl-line { background: rgba(255,255,255,0.08); }
+.dark-mode .tl-dot { border-color: #1A1F2E; }
+.dark-mode .card-val { color: #E2E8F0; }
+.dark-mode .card-status.pending { background: rgba(250,140,22,0.12); color: #FFD54F; }
+.dark-mode .card-status.approved { background: rgba(0,180,42,0.12); color: #69F0AE; }
+.dark-mode .card-status.rejected { background: rgba(245,63,63,0.12); color: #FF8A80; }
+.dark-mode .card-status.withdrawn { background: rgba(255,255,255,0.05); color: #666; }

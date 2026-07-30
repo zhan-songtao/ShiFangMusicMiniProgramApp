@@ -1,0 +1,64 @@
+<view class="page {{theme === 'dark' ? 'dark-mode' : ''}}">
+  <view class="nav">
+    <view class="nav-back" bindtap="goBack"><text>‹</text></view>
+    <text class="nav-title">历史申请记录</text>
+    <view class="nav-spacer"></view>
+  </view>
+
+  <!-- Filter tabs -->
+  <view class="filter-bar">
+    <view class="filter-tab {{activeFilter === item.key ? 'active' : ''}}"
+      wx:for="{{filters}}" wx:key="key"
+      data-key="{{item.key}}" bindtap="onFilter">
+      <text>{{item.label}}</text>
+    </view>
+  </view>
+
+  <!-- Loading -->
+  <view wx:if="{{loading}}" class="state">
+    <view class="spinner"></view>
+    <text>加载中...</text>
+  </view>
+
+  <!-- Empty -->
+  <view wx:elif="{{filtered.length === 0}}" class="state">
+    <text class="empty-icon">📋</text>
+    <text class="empty-text">暂无申请记录</text>
+  </view>
+
+  <!-- Timeline list -->
+  <scroll-view wx:else scroll-y class="list" enhanced show-scrollbar="{{false}}">
+    <view class="timeline-item" wx:for="{{filtered}}" wx:key="_id"
+      data-item="{{item}}" bindtap="onItemClick">
+      <!-- Timeline dot + line -->
+      <view class="tl-dot {{item.status}}"></view>
+      <view class="tl-line" wx:if="{{index < filtered.length - 1}}"></view>
+
+      <!-- Card -->
+      <view class="tl-card">
+        <view class="card-header">
+          <text class="card-type {{item.type}}">{{item.typeName}}</text>
+          <text class="card-status {{item.status}}">{{item.statusLabel}}</text>
+        </view>
+        <view class="card-body">
+          <view class="card-row">
+            <text class="card-label">提交时间</text>
+            <text class="card-val">{{item.createTimeFormatted || '—'}}</text>
+          </view>
+          <view class="card-row" wx:if="{{item.updateTimeFormatted}}">
+            <text class="card-label">审核时间</text>
+            <text class="card-val">{{item.updateTimeFormatted}}</text>
+          </view>
+          <view class="card-row" wx:if="{{item.reviewNote}}">
+            <text class="card-label">审核备注</text>
+            <text class="card-val reject">{{item.reviewNote}}</text>
+          </view>
+        </view>
+        <view class="card-foot">
+          <text class="detail-link">查看详情 ›</text>
+        </view>
+      </view>
+    </view>
+    <view class="bottom-pad"></view>
+  </scroll-view>
+</view>

@@ -1,0 +1,100 @@
+<view class="page-dark">
+  <view class="brand-header">
+    <text class="header-title">用户管理</text>
+    <text class="user-count">{{filteredUsers.length}}/{{users.length}} 人</text>
+  </view>
+
+  <!-- Stats bar -->
+  <view class="stats-bar" wx:if="{{!isLoading}}">
+    <view class="stat-item">
+      <text class="stat-num">{{users.length}}</text>
+      <text class="stat-lbl">总用户</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-num">{{adminCount}}</text>
+      <text class="stat-lbl">管理员</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-num">{{activeCount}}</text>
+      <text class="stat-lbl">正常</text>
+    </view>
+  </view>
+
+  <!-- Search -->
+  <view class="search-box">
+    <text class="search-icon">🔍</text>
+    <input class="search-input" placeholder="搜索用户昵称" value="{{keyword}}" bindinput="onSearch" confirm-type="search"/>
+  </view>
+
+  <view wx:if="{{isLoading}}" class="loading">
+    <view class="spinner"></view>
+    <text>加载中...</text>
+  </view>
+
+  <view wx:elif="{{filteredUsers.length === 0}}" class="empty">
+    <text class="empty-icon">👥</text>
+    <text class="empty-text">{{keyword ? '无匹配用户' : '暂无用户'}}</text>
+  </view>
+
+  <scroll-view wx:else scroll-y class="list" enhanced show-scrollbar="{{false}}">
+    <view class="user-card" wx:for="{{filteredUsers}}" wx:key="id" bindtap="onViewUserDetail" data-id="{{item.id}}">
+      <view class="card-left">
+        <image class="card-avatar" src="{{item.avatar || '/images/avatar.png'}}" mode="aspectFill"/>
+        <view class="card-info">
+          <view class="card-name-row">
+            <text class="card-name">{{item.name}}</text>
+            <view class="card-badge admin" wx:if="{{item.userType === 'admin'}}">管理员</view>
+          </view>
+          <text class="card-meta">登录 {{item.loginCount}} 次 · {{item.lastLoginTime || '从未登录'}}</text>
+        </view>
+      </view>
+      <view class="card-right">
+        <view class="status-dot {{item.status === 'active' ? 'on' : 'off'}}"></view>
+        <view class="card-arrow">›</view>
+      </view>
+    </view>
+    <view class="bottom-pad"></view>
+  </scroll-view>
+
+  <!-- Detail bottom sheet -->
+  <view class="sheet-mask" wx:if="{{showDetailModal}}" bindtap="onCloseDetailModal">
+    <view class="sheet-panel" catchtap="">
+      <view class="sheet-handle"></view>
+      <view class="sheet-header">
+        <image class="sheet-avatar" src="{{currentUser.avatar || '/images/avatar.png'}}" mode="aspectFill"/>
+        <view class="sheet-name">{{currentUser.name}}</view>
+        <view class="sheet-role">{{currentUser.userType === 'admin' ? '管理员' : '普通用户'}}</view>
+        <view class="sheet-status {{currentUser.status === 'active' ? 'active' : 'disabled'}}">{{currentUser.status === 'active' ? '正常' : '已禁用'}}</view>
+      </view>
+
+      <view class="sheet-body">
+        <view class="sheet-row">
+          <text class="sheet-label">OpenID</text>
+          <text class="sheet-val mono">{{currentUser.openid}}</text>
+        </view>
+        <view class="sheet-row">
+          <text class="sheet-label">注册时间</text>
+          <text class="sheet-val">{{currentUser.registerTime}}</text>
+        </view>
+        <view class="sheet-row">
+          <text class="sheet-label">最后登录</text>
+          <text class="sheet-val">{{currentUser.lastLoginTime || '从未'}}</text>
+        </view>
+        <view class="sheet-row">
+          <text class="sheet-label">登录次数</text>
+          <text class="sheet-val">{{currentUser.loginCount}}</text>
+        </view>
+      </view>
+
+      <view class="sheet-actions">
+        <button class="sheet-btn warn" bindtap="onToggleUserStatus" data-id="{{currentUser.id}}">
+          {{currentUser.status === 'active' ? '禁用该用户' : '启用该用户'}}
+        </button>
+        <button wx:if="{{currentUser.userType !== 'admin'}}" class="sheet-btn promote" bindtap="onPromoteAdmin" data-openid="{{currentUser.openid}}">
+          设为管理员
+        </button>
+        <button class="sheet-btn close" bindtap="onCloseDetailModal">关闭</button>
+      </view>
+    </view>
+  </view>
+</view>

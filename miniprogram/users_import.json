@@ -1,0 +1,85 @@
+{
+  "collections": [
+    {
+      "collectionName": "users",
+      "description": "用户表",
+      "indexes": [
+        {"name": "openid", "keys": {"openid": 1}, "unique": true},
+        {"name": "registerTime", "keys": {"registerTime": -1}}
+      ],
+      "mockData": [
+        {
+          "_id": "user_001",
+          "openid": "user_openid_001",
+          "nickName": "普通用户1",
+          "avatarUrl": "https://wx.qlogo.cn/mmopen/vi_32/Q0j4TwGTfTIAib4x88ibYJ4GicK60ibXibc3HjX7ia6icZibq5ZtRiaT1jX9pibyQ/132",
+          "gender": 1,
+          "country": "中国",
+          "province": "北京",
+          "city": "北京",
+          "language": "zh_CN",
+          "registerTime": "2024-06-01T10:00:00.000Z",
+          "lastLoginTime": "2024-07-05T14:30:00.000Z",
+          "phone": "13811111111",
+          "email": "user1@example.com",
+          "userType": "user"
+        },
+        {
+          "_id": "user_002",
+          "openid": "user_openid_002",
+          "nickName": "普通用户2",
+          "avatarUrl": "https://wx.qlogo.cn/mmopen/vi_32/Q0j4TwGTfTIAB4x88ibYJ4GicK60ibXibc3HjX7ia6icZibq5ZtRiaT1jX9pibyQ/132",
+          "gender": 2,
+          "country": "中国",
+          "province": "上海",
+          "city": "上海",
+          "language": "zh_CN",
+          "registerTime": "2024-06-10T15:20:00.000Z",
+          "lastLoginTime": "2024-07-04T09:15:00.000Z",
+          "phone": "13822222222",
+          "email": "user2@example.com",
+          "userType": "user"
+        },
+        {
+          "_id": "admin_zhanst",
+          "openid": "admin_openid_zhanst",
+          "nickName": "zhanst",
+          "avatarUrl": "https://wx.qlogo.cn/mmopen/vi_32/Q0j4TwGTfTIAF4x88ibYJ4GicK60ibXibc3HjX7ia6icZibq5ZtRiaT1jX9pibyQ/132",
+          "gender": 1,
+          "country": "中国",
+          "province": "北京",
+          "city": "北京",
+          "language": "zh_CN",
+          "registerTime": "2024-05-01T08:00:00.000Z",
+          "lastLoginTime": "2024-07-05T15:30:00.000Z",
+          "phone": "13800000000",
+          "email": "zhanst@example.com",
+          "userType": "admin",
+          "password": "abc159765"
+        }
+      ]
+    }
+  ],
+  "structure": {
+    "users": {
+      "fields": {
+        "_id": {"type": "string", "description": "用户ID，系统自动生成"},
+        "openid": {"type": "string", "description": "用户openid", "required": true, "unique": true},
+        "unionid": {"type": "string", "description": "用户unionid"},
+        "nickName": {"type": "string", "description": "用户昵称"},
+        "avatarUrl": {"type": "string", "description": "头像URL"},
+        "gender": {"type": "number", "description": "性别，0未知，1男，2女"},
+        "country": {"type": "string", "description": "国家"},
+        "province": {"type": "string", "description": "省份"},
+        "city": {"type": "string", "description": "城市"},
+        "language": {"type": "string", "description": "语言"},
+        "registerTime": {"type": "date", "description": "注册时间", "default": "CURRENT_TIMESTAMP"},
+        "lastLoginTime": {"type": "date", "description": "最后登录时间", "default": "CURRENT_TIMESTAMP"},
+        "phone": {"type": "string", "description": "手机号码"},
+        "email": {"type": "string", "description": "邮箱地址"},
+        "userType": {"type": "string", "description": "用户类型", "enum": ["user", "admin"], "default": "user"},
+        "password": {"type": "string", "description": "用户密码，仅用于管理员登录"}
+      }
+    }
+  }
+}

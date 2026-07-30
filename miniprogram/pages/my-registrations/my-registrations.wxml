@@ -1,0 +1,54 @@
+<view class="page-regs {{theme === 'dark' ? 'dark-mode' : ''}}">
+  <view class="header">
+    <view class="back-btn" bindtap="goBack"><text>‹</text></view>
+    <text class="title">我的报名</text>
+    <view class="spacer"></view>
+  </view>
+
+  <view class="search-box">
+    <text class="search-icon">⌕</text>
+    <input class="search-input" placeholder="搜索活动标题" value="{{searchKeyword}}" bindinput="onSearchInput" bindconfirm="onSearchConfirm"/>
+  </view>
+
+  <scroll-view scroll-x class="tabs-scroll" enhanced show-scrollbar="{{false}}">
+    <view class="tabs">
+      <view class="tab {{activeTab === 'all' ? 'active' : ''}}" data-tab="all" bindtap="onTabChange">全部</view>
+      <view class="tab {{activeTab === 'pending' ? 'active' : ''}}" data-tab="pending" bindtap="onTabChange">待参与</view>
+      <view class="tab {{activeTab === 'completed' ? 'active' : ''}}" data-tab="completed" bindtap="onTabChange">已完成</view>
+      <view class="tab {{activeTab === 'expired' ? 'active' : ''}}" data-tab="expired" bindtap="onTabChange">已过期</view>
+    </view>
+  </scroll-view>
+
+  <view wx:if="{{loading && filteredRegistrations.length === 0}}" class="state">
+    <view class="spinner"></view>
+    <text>加载中...</text>
+  </view>
+
+  <view wx:elif="{{!loading && filteredRegistrations.length === 0}}" class="state">
+    <text class="state-icon">≡</text>
+    <text class="state-text">暂无记录</text>
+  </view>
+
+  <scroll-view wx:else scroll-y class="list" enhanced show-scrollbar="{{false}}">
+    <view class="card" wx:for="{{filteredRegistrations}}" wx:key="_id">
+      <view class="card-inner" bindtap="goToActivityDetail" data-id="{{item.activityId}}">
+        <image class="card-img" src="{{item.activityImage || '/images/avatar.png'}}" mode="aspectFill"/>
+        <view class="card-body">
+          <text class="card-title">{{item.activityTitle}}</text>
+          <view class="card-status {{item.status}}">
+            <text>{{item.status === 'pending' ? '待参与' : item.status === 'confirmed' ? '已确认' : '已取消'}}</text>
+          </view>
+          <text class="card-date" wx:if="{{item.activityDate}}">{{item.activityDate}}</text>
+          <text class="card-loc" wx:if="{{item.activityLocation}}">{{item.activityLocation}}</text>
+          <text class="card-time" wx:if="{{item.createTime}}">{{item.createTime}}</text>
+        </view>
+      </view>
+      <view class="card-del" wx:if="{{item.status === 'pending'}}" bindtap="cancelRegistration" data-id="{{item._id}}" data-index="{{index}}">
+        <text>取消报名</text>
+      </view>
+    </view>
+    <view class="load-tip" wx:if="{{loading}}"><text>加载更多...</text></view>
+    <view class="load-tip" wx:elif="{{!hasMore && filteredRegistrations.length > 0}}"><text>没有更多了</text></view>
+    <view class="bottom-pad"></view>
+  </scroll-view>
+</view>

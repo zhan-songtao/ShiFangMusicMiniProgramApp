@@ -1,0 +1,214 @@
+<!--index.wxml-->
+<view class="page-home {{theme === 'dark' ? 'dark-mode' : ''}}">
+  <!-- Brand header with search -->
+  <view class="brand-header">
+    <view class="header-top">
+      <image class="header-logo" src="/images/logo-icon-white.png" mode="aspectFit"/>
+      <text class="brand-title">拾方音乐</text>
+    </view>
+    <view class="search-wrapper">
+      <view class="search-box">
+        <text class="search-icon-text">🔍</text>
+        <input
+          class="search-input"
+          placeholder="搜索活动..."
+          value="{{searchKeyword}}"
+          bindinput="onSearchInput"
+          bindconfirm="doSearch"
+        />
+      </view>
+      <view class="filter-btn" bindtap="showFilter">
+        <text class="filter-icon">📋</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Category tabs -->
+  <view class="category-tabs">
+    <scroll-view scroll-x="true" enable-flex class="tabs-scroll">
+      <view
+        wx:for="{{tabs}}"
+        wx:key="index"
+        class="tab {{currentTab === item ? 'tab-active' : ''}}"
+        data-tab="{{item}}"
+        bindtap="switchTab"
+      >
+        <text>{{item}}</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- Activity list -->
+  <scroll-view
+    scroll-y="true"
+    class="activity-list"
+    bindrefresherrefresh="onPullDownRefresh"
+    bindscrolltolower="onReachBottom"
+    refresher-enabled="true"
+    refresher-triggered="{{refreshing}}"
+    refresher-default-style="dark"
+    lower-threshold="100"
+  >
+    <!-- Loading -->
+    <view wx:if="{{loading && activities.length === 0}}" class="loading-container">
+      <view class="loading-spinner"></view>
+      <text class="loading-text">发现精彩活动中...</text>
+    </view>
+
+    <!-- Empty -->
+    <view wx:elif="{{!loading && activities.length === 0}}" class="empty-container">
+      <text class="empty-icon">🎸</text>
+      <text class="empty-text">暂无活动</text>
+      <text class="empty-subtitle">下拉刷新试试吧</text>
+    </view>
+
+    <!-- Activity cards - upcoming -->
+    <view wx:else class="activities-wrapper">
+      <block wx:for="{{upcomingActivities}}" wx:key="id">
+        <view class="activity-card" data-id="{{item.id}}" bindtap="onActivityClick">
+          <view class="card-image-wrapper">
+            <image class="card-image" src="{{item.image || '/images/logo.png'}}" mode="aspectFill" lazy-load binderror="onImageError" data-index="{{index}}"></image>
+            <view class="card-status {{item.status === '已报满' ? 'full' : 'active'}}">{{item.status}}</view>
+          </view>
+          <view class="card-body">
+            <text class="card-title">{{item.title}}</text>
+            <view class="card-meta">
+              <text class="card-date">{{item.formattedDate}}</text>
+              <text class="card-location" wx:if="{{item.location}}">{{item.location}}</text>
+            </view>
+            <view class="card-footer">
+              <view class="card-enrolled">
+                <text class="enrolled-count">{{item.enrolledCount || 0}}</text>
+                <text class="enrolled-label">人已报名</text>
+              </view>
+              <view class="card-brand {{item.isOwn ? 'own' : ''}}" wx:if="{{item.organizer}}">{{item.organizer}}</view>
+              <view class="card-type-tag" wx:if="{{item.type}}">
+                <text>{{typeMap[item.type] || item.type}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </block>
+
+      <!-- 往期活动 divider -->
+      <view wx:if="{{pastActivities.length > 0}}" class="past-divider">
+        <view class="past-line"></view>
+        <text class="past-label">往期活动</text>
+        <view class="past-line"></view>
+      </view>
+
+      <!-- Activity cards - past -->
+      <block wx:for="{{pastActivities}}" wx:key="id">
+        <view class="activity-card past" data-id="{{item.id}}" bindtap="onActivityClick">
+          <view class="card-image-wrapper">
+            <image class="card-image" src="{{item.image || '/images/logo.png'}}" mode="aspectFill" lazy-load binderror="onImageError" data-index="{{index}}"></image>
+            <view class="card-status ended">已结束</view>
+          </view>
+          <view class="card-body">
+            <text class="card-title">{{item.title}}</text>
+            <view class="card-meta">
+              <text class="card-date">{{item.formattedDate}}</text>
+              <text class="card-location" wx:if="{{item.location}}">{{item.location}}</text>
+            </view>
+            <view class="card-footer">
+              <view class="card-enrolled">
+                <text class="enrolled-count past-count">{{item.enrolledCount || 0}}</text>
+                <text class="enrolled-label">人已报名</text>
+              </view>
+              <view class="card-type-tag" wx:if="{{item.type}}">
+                <text>{{typeMap[item.type] || item.type}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </block>
+
+      <!-- Load more -->
+      <view wx:if="{{hasMoreData && loading && activities.length > 0}}" class="load-more">
+        <text>加载更多...</text>
+      </view>
+      <view wx:elif="{{!hasMoreData && activities.length > 0}}" class="no-more">
+        <text>— 已经到底了 —</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- Filter popup -->
+  <view class="filter-overlay" wx:if="{{showFilterPopup}}" bindtap="hideFilter">
+    <view class="filter-panel" catchtap="stopPropagation">
+      <view class="filter-header">
+        <text class="filter-title">筛选活动</text>
+        <text class="filter-close" bindtap="hideFilter">✕</text>
+      </view>
+      <view class="filter-section">
+        <text class="filter-label">活动类型</text>
+        <view class="filter-options">
+          <view
+            wx:for="{{filterTypes}}"
+            wx:key="value"
+            class="filter-option {{currentFilterType === item.value ? 'active' : ''}}"
+            data-value="{{item.value}}"
+            bindtap="selectFilterType"
+          >
+            <text>{{item.label}}</text>
+          </view>
+        </view>
+      </view>
+      <view class="filter-section">
+        <text class="filter-label">活动时间</text>
+        <view class="filter-options">
+          <view
+            wx:for="{{filterDates}}"
+            wx:key="value"
+            class="filter-option {{currentFilterDate === item.value ? 'active' : ''}}"
+            data-value="{{item.value}}"
+            bindtap="selectFilterDate"
+          >
+            <text>{{item.label}}</text>
+          </view>
+        </view>
+      </view>
+      <view class="filter-actions">
+        <button class="filter-reset" bindtap="resetFilter">重置</button>
+        <button class="filter-confirm" bindtap="applyFilter">确定</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- Floating entry button -->
+  <view class="float-btn {{showEntrySheet ? 'active' : ''}}" bindtap="toggleEntrySheet">
+    <text class="float-icon">{{showEntrySheet ? '✕' : '+'}}</text>
+  </view>
+
+  <!-- Entry type bottom sheet -->
+  <view class="entry-overlay {{showEntrySheet ? 'show' : ''}}" bindtap="hideEntrySheet">
+    <view class="entry-sheet {{showEntrySheet ? 'show' : ''}}" catchtap="noopEntry">
+      <view class="entry-handle"></view>
+      <text class="entry-title">选择入驻类型</text>
+
+      <view class="entry-card" bindtap="goEntryApply" data-type="enterprise">
+        <view class="entry-left">
+          <view class="entry-icon enterprise">企</view>
+          <view class="entry-info">
+            <text class="entry-name">企业入驻</text>
+            <text class="entry-desc">适合活动组织、俱乐部、机构主体</text>
+          </view>
+        </view>
+        <text class="entry-btn">立即入驻</text>
+      </view>
+
+      <view class="entry-card highlight" bindtap="goEntryApply" data-type="host">
+        <view class="entry-left">
+          <view class="entry-icon host">主</view>
+          <view class="entry-info">
+            <text class="entry-name">主理人入驻</text>
+            <text class="entry-desc">适合个人活动组织者、兴趣发起人</text>
+          </view>
+        </view>
+        <text class="entry-btn accent">立即入驻</text>
+      </view>
+
+      <view class="entry-cancel" bindtap="hideEntrySheet">取消</view>
+    </view>
+  </view>
+</view>

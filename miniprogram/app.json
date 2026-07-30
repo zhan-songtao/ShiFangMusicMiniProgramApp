@@ -1,0 +1,91 @@
+{
+  "pages": [
+    "pages/splash/splash",
+    "pages/index/index",
+    "pages/announcement/announcement",
+    "pages/announcement-detail/announcement-detail",
+    "pages/recruitment/recruitment",
+    "pages/messages/messages",
+    "pages/mine/mine",
+    "pages/activities/activities",
+    "pages/activity-detail/activity-detail",
+    "pages/registration/registration",
+    "pages/my-registrations/my-registrations",
+    "pages/my-collections/my-collections",
+    "pages/my-orders/my-orders",
+    "pages/register/register",
+    "pages/edit-profile/edit-profile",
+    "pages/profile/profile",
+    "pages/realname-auth/realname-auth",
+    "pages/about/about",
+    "pages/admin-login/admin-login",
+    "pages/admin-home/admin-home",
+    "pages/admin-activities/admin-activities",
+    "pages/admin-announcements/admin-announcements",
+    "pages/admin-users/admin-users",
+    "pages/admin-stats/admin-stats",
+    "pages/admin-audit/admin-audit",
+    "pages/entry-apply/entry-apply",
+    "pages/entry-status/entry-status",
+    "pages/organizer-center/organizer-center",
+    "pages/publish-activity/publish-activity",
+    "pages/my-activities/my-activities",
+    "pages/draft-box/draft-box",
+    "pages/entry-notice/entry-notice",
+    "pages/entry-history/entry-history",
+    "pages/settings/settings"
+  ],
+  "window": {
+    "backgroundColor": "#FFFFFF",
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#1A1A1A",
+    "navigationBarTitleText": "拾方音乐",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#B0B0B0",
+    "selectedColor": "#1A1A1A",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/icons/home.png",
+        "selectedIconPath": "images/icons/home_active.png"
+      },
+      {
+        "pagePath": "pages/recruitment/recruitment",
+        "text": "主理人招募",
+        "iconPath": "images/icons/recruitment.png",
+        "selectedIconPath": "images/icons/recruitment_active.png"
+      },
+      {
+        "pagePath": "pages/messages/messages",
+        "text": "消息",
+        "iconPath": "images/icons/messages.png",
+        "selectedIconPath": "images/icons/messages_active.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "images/icons/mine.png",
+        "selectedIconPath": "images/icons/mine_active.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents",
+  "networkTimeout": {
+    "request": 10000,
+    "connectSocket": 10000,
+    "uploadFile": 30000,
+    "downloadFile": 30000
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "需要获取您的位置信息"
+    }
+  }
+}

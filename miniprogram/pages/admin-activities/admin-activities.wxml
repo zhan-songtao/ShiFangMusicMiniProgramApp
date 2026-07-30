@@ -1,0 +1,183 @@
+<view class="page-dark">
+  <view class="brand-header">
+    <text class="header-title">活动管理</text>
+    <button class="add-btn" bindtap="onAddActivity">+ 添加</button>
+  </view>
+
+  <!-- Stats -->
+  <view class="stats-bar" wx:if="{{!isLoading && activities.length > 0}}">
+    <view class="stat"><text class="stat-num">{{activities.length}}</text><text class="stat-lbl">活动</text></view>
+    <view class="stat"><text class="stat-num">{{totalEnrolled}}</text><text class="stat-lbl">总报名</text></view>
+  </view>
+
+  <view wx:if="{{isLoading}}" class="loading"><view class="spinner"></view><text>加载中...</text></view>
+  <view wx:elif="{{activities.length === 0}}" class="empty"><text class="empty-icon">✦</text><text class="empty-text">暂无活动</text></view>
+
+  <scroll-view wx:else scroll-y class="list" enhanced show-scrollbar="{{false}}">
+    <view class="activity-card" wx:for="{{activities}}" wx:key="id">
+      <image class="card-thumb" src="{{item.image || '/images/avatar.png'}}" mode="aspectFill"/>
+      <view class="card-body">
+        <text class="card-title">{{item.title}}</text>
+        <text class="card-meta">{{item.date}} {{item.time}} · {{item.location}}</text>
+        <view class="card-foot">
+          <text class="card-enroll">{{item.enrolledCount || 0}}人报名</text>
+          <text class="card-type">{{item.type || '未分类'}}</text>
+        </view>
+      </view>
+      <view class="card-actions">
+        <text class="act edit" bindtap="onEditActivity" data-id="{{item.id}}">编辑</text>
+        <text class="act view" bindtap="onViewRegistrations" data-id="{{item.id}}">报名</text>
+        <text class="act del" bindtap="onDeleteActivity" data-id="{{item.id}}">删除</text>
+      </view>
+    </view>
+    <view class="bottom-pad"></view>
+  </scroll-view>
+
+  <!-- Edit/Create bottom sheet -->
+  <view class="sheet-mask" wx:if="{{showModal}}" bindtap="onCloseModal">
+    <view class="sheet-panel" catchtap="noop">
+      <view class="sheet-handle"></view>
+      <view class="sheet-head">
+        <text class="sheet-title">{{isEdit ? '编辑活动' : '添加活动'}}</text>
+        <text class="sheet-close" bindtap="onCloseModal">✕</text>
+      </view>
+
+      <scroll-view scroll-y class="sheet-body" enhanced show-scrollbar="{{false}}">
+        <!-- Basic info -->
+        <view class="form-section">
+          <text class="section-label">基本信息</text>
+          <view class="form-row">
+            <text class="form-label">标题</text>
+            <input class="form-input" placeholder="活动标题" value="{{formData.title}}" bindinput="onInputChange" data-field="title"/>
+          </view>
+          <view class="form-row">
+            <text class="form-label">日期</text>
+            <picker mode="date" value="{{formData.date}}" bindchange="onDateChange">
+              <view class="form-picker">{{formData.date || '选择日期'}}</view>
+            </picker>
+          </view>
+          <view class="form-row dual">
+            <view class="half">
+              <text class="form-label">开始</text>
+              <picker mode="time" value="{{formData.startTime}}" bindchange="onStartTimeChange">
+                <view class="form-picker">{{formData.startTime || '开始'}}</view>
+              </picker>
+            </view>
+            <view class="half">
+              <text class="form-label">结束</text>
+              <picker mode="time" value="{{formData.endTime}}" bindchange="onEndTimeChange">
+                <view class="form-picker">{{formData.endTime || '结束'}}</view>
+              </picker>
+            </view>
+          </view>
+          <view class="form-row">
+            <text class="form-label">地点</text>
+            <view class="loc-row">
+              <input class="form-input flex-1" placeholder="活动地点" value="{{formData.location}}" bindinput="onInputChange" data-field="location"/>
+              <text class="map-btn" bindtap="onChooseLocation">地图选点</text>
+            </view>
+            <view class="latlng-hint" wx:if="{{formData.latitude}}">
+              <text>已定位: {{formData.latitude}}, {{formData.longitude}}</text>
+              <text class="clear-loc" bindtap="clearLocation">清除</text>
+            </view>
+          </view>
+          <view class="form-row">
+            <text class="form-label">类型</text>
+            <picker bindchange="onTypeChange" value="{{typeIndex}}" range="{{typeOptions}}">
+              <view class="form-picker">{{typeText}}</view>
+            </picker>
+          </view>
+          <view class="form-row">
+            <text class="form-label">状态</text>
+            <picker bindchange="onStatusChange" value="{{statusIndex}}" range="{{statusOptions}}">
+              <view class="form-picker">{{statusText}}</view>
+            </picker>
+          </view>
+          <view class="form-row">
+            <text class="form-label">人数</text>
+            <input class="form-input" type="number" placeholder="人数限额（留空不限）" value="{{formData.maxParticipants}}" bindinput="onInputChange" data-field="maxParticipants"/>
+          </view>
+        </view>
+
+        <!-- Cover image -->
+        <view class="form-section">
+          <text class="section-label">封面图片</text>
+          <view class="cover-area" wx:if="{{formData.image}}">
+            <image class="cover-preview" src="{{formData.image}}" mode="aspectFill"/>
+            <text class="cover-del" bindtap="onDeleteImage">移除</text>
+          </view>
+          <button class="upload-btn" bindtap="onSelectImage">{{formData.image ? '更换封面' : '选择封面图片'}}</button>
+        </view>
+
+        <!-- Description with content images -->
+        <view class="form-section">
+          <text class="section-label">活动描述</text>
+          <textarea class="form-textarea" placeholder="请输入活动详情描述...&#10;&#10;支持在下方插入内容图片（如微信群二维码、活动照片等）" value="{{formData.description}}" bindinput="onInputChange" data-field="description"/>
+        </view>
+
+        <!-- Content images -->
+        <view class="form-section">
+          <text class="section-label">内容图片（微信群引流、活动照片等）</text>
+          <view class="content-imgs">
+            <view class="content-img" wx:for="{{formData.contentImages}}" wx:key="index">
+              <image class="ci-preview" src="{{item}}" mode="aspectFill"/>
+              <text class="ci-del" bindtap="onDeleteContentImage" data-index="{{index}}">✕</text>
+            </view>
+            <view class="content-img add" bindtap="onAddContentImage" wx:if="{{!formData.contentImages || formData.contentImages.length < 9}}">
+              <text class="add-icon">+</text>
+              <text class="add-text">添加图片</text>
+            </view>
+          </view>
+        </view>
+
+        <!-- Contact -->
+        <view class="form-section">
+          <text class="section-label">联系信息</text>
+          <view class="form-row">
+            <text class="form-label">主办方</text>
+            <input class="form-input" placeholder="主办方名称" value="{{formData.organizer}}" bindinput="onInputChange" data-field="organizer"/>
+          </view>
+          <view class="form-row">
+            <text class="form-label">联系人</text>
+            <input class="form-input" placeholder="联系人" value="{{formData.contact}}" bindinput="onInputChange" data-field="contact"/>
+          </view>
+          <view class="form-row">
+            <text class="form-label">电话</text>
+            <input class="form-input" type="number" placeholder="联系电话" value="{{formData.phone}}" bindinput="onInputChange" data-field="phone"/>
+          </view>
+        </view>
+
+        <view class="sheet-spacer"></view>
+      </scroll-view>
+
+      <view class="sheet-foot">
+        <button class="cancel-btn" bindtap="onCloseModal">取消</button>
+        <button class="save-btn" bindtap="onSaveActivity">{{isEdit ? '保存修改' : '创建活动'}}</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- Registrations bottom sheet -->
+  <view class="sheet-mask" wx:if="{{showRegistrationsModal}}" bindtap="onCloseRegistrationsModal">
+    <view class="sheet-panel" catchtap="noop">
+      <view class="sheet-handle"></view>
+      <view class="sheet-head">
+        <text class="sheet-title">{{currentActivityTitle}}</text>
+        <text class="sheet-close" bindtap="onCloseRegistrationsModal">✕</text>
+      </view>
+      <text class="reg-count">共 {{registrations.length}} 人报名</text>
+      <scroll-view scroll-y class="reg-list" enhanced show-scrollbar="{{false}}">
+        <view class="reg-item" wx:for="{{registrations}}" wx:key="id">
+          <image class="reg-avatar" src="{{item.userInfo.avatarUrl || '/images/avatar.png'}}" mode="aspectFill"/>
+          <view class="reg-info">
+            <text class="reg-name">{{item.userInfo.nickName || '匿名用户'}}</text>
+            <text class="reg-time">{{item.registrationTime || ''}}</text>
+          </view>
+          <text class="reg-status {{item.status}}">{{item.status === 'pending' ? '待确认' : item.status === 'confirmed' ? '已确认' : item.status}}</text>
+        </view>
+        <view wx:if="{{registrations.length === 0}}" class="reg-empty">暂无报名</view>
+        <view class="bottom-pad"></view>
+      </scroll-view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,112 @@
+<view class="page">
+  <!-- Brand header -->
+  <view class="nav">
+    <view class="nav-back" bindtap="goBack"><text>‹</text></view>
+    <text class="nav-title">入驻认证</text>
+    <view class="nav-spacer"></view>
+  </view>
+
+  <scroll-view wx:if="{{!loading}}" scroll-y class="scroll" enhanced show-scrollbar="{{false}}">
+    <!-- === TOP STATUS CARD === -->
+    <view class="hero animate-in">
+      <image class="hero-logo" src="/images/logo.png" mode="aspectFit"/>
+      <text class="hero-brand">拾方音乐 · 官方认证系统</text>
+
+      <view class="hero-icon-wrap {{application.status}}">
+        <text class="hero-icon">{{application.status === 'pending' ? '⏳' : (application.status === 'approved' ? '✓' : '✕')}}</text>
+      </view>
+      <text class="hero-status {{application.status}}">
+        {{application.status === 'pending' ? '审核中' : (application.status === 'approved' ? '认证成功' : '审核未通过')}}
+      </text>
+
+      <block wx:if="{{application.status === 'pending'}}">
+        <text class="hero-desc">您的主理人申请已成功提交</text>
+        <view class="hero-meta">
+          <text class="hm-item">预计 1~3 个工作日</text>
+          <text class="hm-dot">·</text>
+          <text class="hm-item">请耐心等待</text>
+        </view>
+      </block>
+      <block wx:elif="{{application.status === 'approved'}}">
+        <text class="hero-desc">恭喜您成为官方认证主理人</text>
+        <text class="hero-sub">加入我们，一起创造更多精彩活动</text>
+      </block>
+      <block wx:elif="{{application.status === 'rejected'}}">
+        <text class="hero-desc">很遗憾，本次申请未通过审核</text>
+        <text class="hero-sub">请根据驳回原因修改后重新提交</text>
+      </block>
+    </view>
+
+    <!-- === TIMELINE === -->
+    <view class="timeline">
+      <view class="tl-step done">
+        <view class="tl-dot"></view>
+        <view class="tl-line"></view>
+        <text class="tl-label">提交申请</text>
+      </view>
+      <view class="tl-step {{application.status === 'pending' ? 'active' : (application.status !== 'pending' ? 'done' : '')}}">
+        <view class="tl-dot"></view>
+        <view class="tl-line"></view>
+        <text class="tl-label">平台审核</text>
+      </view>
+      <view class="tl-step {{application.status === 'approved' ? 'done' : (application.status === 'rejected' ? 'fail' : '')}}">
+        <view class="tl-dot"></view>
+        <text class="tl-label">{{application.status === 'rejected' ? '未通过' : '审核完成'}}</text>
+      </view>
+    </view>
+
+    <!-- === DETAIL CARD === -->
+    <view class="detail-card">
+      <text class="dc-title">申请详情</text>
+      <view class="dc-row">
+        <text class="dc-label">申请时间</text>
+        <text class="dc-val">{{application.createTime || '-'}}</text>
+      </view>
+      <view class="dc-row">
+        <text class="dc-label">审核编号</text>
+        <text class="dc-val mono">{{application._id || '-'}}</text>
+      </view>
+      <view class="dc-row">
+        <text class="dc-label">申请类型</text>
+        <text class="dc-val">{{application.type === 'enterprise' ? '企业入驻' : '主理人入驻'}}</text>
+      </view>
+      <view class="dc-row last">
+        <text class="dc-label">当前状态</text>
+        <text class="dc-val {{application.status}}">{{application.status === 'pending' ? '等待审核' : (application.status === 'approved' ? '已通过' : '已驳回')}}</text>
+      </view>
+    </view>
+
+    <!-- === REJECT REASON === -->
+    <view class="reason-card" wx:if="{{application.status === 'rejected' && application.rejectReason}}">
+      <text class="rc-title">驳回原因</text>
+      <text class="rc-text">{{application.rejectReason}}</text>
+    </view>
+
+    <!-- === TIPS === -->
+    <view class="tips-card">
+      <text class="tc-title">温馨提示</text>
+      <text class="tc-item">· 平台将在 1~3 个工作日完成审核</text>
+      <text class="tc-item">· 审核期间请保持联系方式畅通</text>
+      <text class="tc-item">· 审核结果将通过站内消息通知</text>
+      <text class="tc-item">· 若未通过，可修改资料后重新提交</text>
+    </view>
+
+    <view class="bottom-spacer"></view>
+  </scroll-view>
+
+  <!-- === BOTTOM ACTIONS === -->
+  <view class="footer">
+    <block wx:if="{{application.status === 'pending'}}">
+      <button class="f-btn secondary" bindtap="goBack">返回首页</button>
+      <button class="f-btn warn" bindtap="withdraw">撤回申请</button>
+    </block>
+    <block wx:elif="{{application.status === 'approved'}}">
+      <button class="f-btn secondary" bindtap="goOrganizerCenter">主理人中心</button>
+      <button class="f-btn primary" bindtap="goPublish">发布活动</button>
+    </block>
+    <block wx:elif="{{application.status === 'rejected'}}">
+      <button class="f-btn secondary" bindtap="goBack">返回首页</button>
+      <button class="f-btn primary" bindtap="goApply">重新提交申请</button>
+    </block>
+  </view>
+</view>

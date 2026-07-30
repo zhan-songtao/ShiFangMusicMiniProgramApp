@@ -1,0 +1,6 @@
+<view class="page-about {{theme === 'dark' ? 'dark-mode' : ''}}">
+  <image class="logo-img" src="/images/logo.png" mode="aspectFit"/>
+  <text class="brand">拾方音乐</text>
+  <text class="version">v1.0.0</text>
+  <view class="desc"><text>探索城市音乐的无限可能</text></view>
+</view>

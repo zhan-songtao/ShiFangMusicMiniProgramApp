@@ -1,0 +1,368 @@
+{
+  "collections": [
+    {
+      "collectionName": "activities",
+      "description": "活动表",
+      "indexes": [
+        {"name": "status_date", "keys": {"status": 1, "date": -1}},
+        {"name": "createTime", "keys": {"createTime": -1}}
+      ],
+      "mockData": [
+        {
+          "title": "技术沙龙：小程序开发实战",
+          "date": "2024-07-15T14:00:00.000Z",
+          "time": "14:00-16:00",
+          "location": "线上直播",
+          "description": "分享微信小程序开发的最佳实践和常见问题解决方案，包括云开发、组件化开发、性能优化等内容。",
+          "image": "https://example.com/tech-salon.jpg",
+          "capacity": 100,
+          "enrolledCount": 45,
+          "status": "active",
+          "createTime": "2024-06-20T08:00:00.000Z",
+          "updateTime": "2024-06-25T10:30:00.000Z",
+          "contactInfo": {"phone": "13800138000", "email": "tech@example.com"}
+        },
+        {
+          "title": "设计思维工作坊",
+          "date": "2024-08-10T10:00:00.000Z",
+          "time": "10:00-16:00",
+          "location": "上海市浦东新区张江高科技园区",
+          "description": "通过实践学习设计思维的五个步骤：共情、定义、构思、原型和测试，提升产品创新能力。",
+          "image": "https://example.com/design-workshop.jpg",
+          "capacity": 30,
+          "enrolledCount": 22,
+          "status": "active",
+          "createTime": "2024-07-01T09:00:00.000Z",
+          "updateTime": "2024-07-05T14:20:00.000Z",
+          "contactInfo": {"phone": "13900139000", "email": "design@example.com"}
+        },
+        {
+          "title": "AI应用开发者大会",
+          "date": "2024-09-20T09:00:00.000Z",
+          "time": "09:00-17:00",
+          "location": "北京市海淀区中关村软件园",
+          "description": "汇聚AI领域专家，探讨大语言模型、计算机视觉、机器学习等前沿技术在各行业的应用。",
+          "image": "https://example.com/ai-conference.jpg",
+          "capacity": 500,
+          "enrolledCount": 180,
+          "status": "active",
+          "createTime": "2024-07-15T10:00:00.000Z",
+          "updateTime": "2024-07-20T16:40:00.000Z",
+          "contactInfo": {"phone": "13700137000", "email": "ai@example.com"}
+        },
+        {
+          "title": "创业融资路演活动",
+          "date": "2024-06-15T13:30:00.000Z",
+          "time": "13:30-17:30",
+          "location": "广州市天河区天河路385号",
+          "description": "为创业者提供与投资人面对面交流的机会，展示创业项目并获取融资支持。",
+          "image": "https://example.com/startup-pitch.jpg",
+          "capacity": 150,
+          "enrolledCount": 150,
+          "status": "closed",
+          "createTime": "2024-05-20T11:00:00.000Z",
+          "updateTime": "2024-06-01T08:30:00.000Z",
+          "contactInfo": {"phone": "13600136000", "email": "startup@example.com"}
+        },
+        {
+          "title": "前端技术分享会",
+          "date": "2024-07-30T19:00:00.000Z",
+          "time": "19:00-21:00",
+          "location": "深圳市南山区科技园",
+          "description": "最新前端框架、工具和技术趋势分享，包括React、Vue、CSS新特性等内容。",
+          "image": "https://example.com/frontend-share.jpg",
+          "capacity": 80,
+          "enrolledCount": 0,
+          "status": "active",
+          "createTime": "2024-07-10T15:00:00.000Z",
+          "updateTime": "2024-07-10T15:00:00.000Z",
+          "contactInfo": {"phone": "13500135000", "email": "frontend@example.com"}
+        }
+      ]
+    },
+    {
+      "collectionName": "registrations",
+      "description": "报名表",
+      "indexes": [
+        {"name": "openid_activityId", "keys": {"openid": 1, "activityId": 1}},
+        {"name": "activityId_status", "keys": {"activityId": 1, "status": 1}},
+        {"name": "registrationTime", "keys": {"registrationTime": -1}}
+      ],
+      "mockData": [
+        {
+          "activityId": "1",
+          "activityTitle": "技术沙龙：小程序开发实战",
+          "openid": "test_openid_001",
+          "userInfo": {
+            "nickName": "技术小王",
+            "avatarUrl": "https://wx.qlogo.cn/mmopen/vi_32/Q0j4TwGTfTIAib4x88ibYJ4GicK60ibXibc3HjX7ia6icZibq5ZtRiaT1jX9pibyQ/132"
+          },
+          "name": "王小明",
+          "phone": "13811111111",
+          "email": "wang@example.com",
+          "company": "科技有限公司",
+          "position": "前端开发工程师",
+          "remark": "希望学习小程序云开发",
+          "registrationTime": "2024-07-01T09:30:00.000Z",
+          "status": "approved",
+          "createTime": "2024-07-01T09:30:00.000Z",
+          "updateTime": "2024-07-01T10:00:00.000Z"
+        },
+        {
+          "activityId": "1",
+          "activityTitle": "技术沙龙：小程序开发实战",
+          "openid": "test_openid_002",
+          "userInfo": {
+            "nickName": "程序小李",
+            "avatarUrl": "https://wx.qlogo.cn/mmopen/vi_32/Q0j4TwGTfTIAB4x88ibYJ4GicK60ibXibc3HjX7ia6icZibq5ZtRiaT1jX9pibyQ/132"
+          },
+          "name": "李小红",
+          "phone": "13822222222",
+          "email": "li@example.com",
+          "company": "互联网公司",
+          "position": "全栈开发",
+          "remark": "",
+          "registrationTime": "2024-07-02T14:20:00.000Z",
+          "status": "approved",
+          "createTime": "2024-07-02T14:20:00.000Z",
+          "updateTime": "2024-07-02T15:00:00.000Z"
+        },
+        {
+          "activityId": "2",
+          "activityTitle": "设计思维工作坊",
+          "openid": "test_openid_003",
+          "userInfo": {
+            "nickName": "设计小张",
+            "avatarUrl": "https://wx.qlogo.cn/mmopen/vi_32/Q0j4TwGTfTIAC4x88ibYJ4GicK60ibXibc3HjX7ia6icZibq5ZtRiaT1jX9pibyQ/132"
+          },
+          "name": "张设计",
+          "phone": "13833333333",
+          "email": "zhang@example.com",
+          "company": "设计工作室",
+          "position": "UI设计师",
+          "remark": "对设计思维很感兴趣",
+          "registrationTime": "2024-07-05T10:15:00.000Z",
+          "status": "approved",
+          "createTime": "2024-07-05T10:15:00.000Z",
+          "updateTime": "2024-07-05T11:00:00.000Z"
+        },
+        {
+          "activityId": "3",
+          "activityTitle": "AI应用开发者大会",
+          "openid": "test_openid_004",
+          "userInfo": {
+            "nickName": "AI研究者",
+            "avatarUrl": "https://wx.qlogo.cn/mmopen/vi_32/Q0j4TwGTfTIAD4x88ibYJ4GicK60ibXibc3HjX7ia6icZibq5ZtRiaT1jX9pibyQ/132"
+          },
+          "name": "陈研究",
+          "phone": "13844444444",
+          "email": "chen@example.com",
+          "company": "研究院",
+          "position": "AI研究员",
+          "remark": "希望了解最新AI技术",
+          "registrationTime": "2024-07-10T16:40:00.000Z",
+          "status": "pending",
+          "createTime": "2024-07-10T16:40:00.000Z",
+          "updateTime": "2024-07-10T16:40:00.000Z"
+        },
+        {
+          "activityId": "1",
+          "activityTitle": "技术沙龙：小程序开发实战",
+          "openid": "test_openid_005",
+          "userInfo": {
+            "nickName": "产品经理",
+            "avatarUrl": "https://wx.qlogo.cn/mmopen/vi_32/Q0j4TwGTfTIAE4x88ibYJ4GicK60ibXibc3HjX7ia6icZibq5ZtRiaT1jX9pibyQ/132"
+          },
+          "name": "赵产品",
+          "phone": "13855555555",
+          "email": "zhao@example.com",
+          "company": "科技公司",
+          "position": "产品经理",
+          "remark": "想了解技术实现细节",
+          "registrationTime": "2024-07-03T09:10:00.000Z",
+          "status": "canceled",
+          "createTime": "2024-07-03T09:10:00.000Z",
+          "updateTime": "2024-07-04T14:30:00.000Z"
+        }
+      ]
+    },
+    {
+      "collectionName": "users",
+      "description": "用户表",
+      "indexes": [
+        {"name": "openid", "keys": {"openid": 1}, "unique": true},
+        {"name": "registerTime", "keys": {"registerTime": -1}}
+      ],
+      "mockData": [
+        {
+          "_id": "test_openid_001",
+          "openid": "test_openid_001",
+          "nickName": "技术小王",
+          "avatarUrl": "https://wx.qlogo.cn/mmopen/vi_32/Q0j4TwGTfTIAib4x88ibYJ4GicK60ibXibc3HjX7ia6icZibq5ZtRiaT1jX9pibyQ/132",
+          "gender": 1,
+          "country": "中国",
+          "province": "北京",
+          "city": "北京",
+          "language": "zh_CN",
+          "registerTime": "2024-06-01T10:00:00.000Z",
+          "lastLoginTime": "2024-07-05T14:30:00.000Z",
+          "phone": "13811111111",
+          "email": "wang@example.com",
+          "userType": "user"
+        },
+        {
+          "_id": "test_openid_002",
+          "openid": "test_openid_002",
+          "nickName": "程序小李",
+          "avatarUrl": "https://wx.qlogo.cn/mmopen/vi_32/Q0j4TwGTfTIAB4x88ibYJ4GicK60ibXibc3HjX7ia6icZibq5ZtRiaT1jX9pibyQ/132",
+          "gender": 2,
+          "country": "中国",
+          "province": "上海",
+          "city": "上海",
+          "language": "zh_CN",
+          "registerTime": "2024-06-10T15:20:00.000Z",
+          "lastLoginTime": "2024-07-04T09:15:00.000Z",
+          "phone": "13822222222",
+          "email": "li@example.com",
+          "userType": "user"
+        },
+        {
+          "_id": "test_openid_003",
+          "openid": "test_openid_003",
+          "nickName": "设计小张",
+          "avatarUrl": "https://wx.qlogo.cn/mmopen/vi_32/Q0j4TwGTfTIAC4x88ibYJ4GicK60ibXibc3HjX7ia6icZibq5ZtRiaT1jX9pibyQ/132",
+          "gender": 2,
+          "country": "中国",
+          "province": "广东",
+          "city": "深圳",
+          "language": "zh_CN",
+          "registerTime": "2024-06-15T11:30:00.000Z",
+          "lastLoginTime": "2024-07-03T16:45:00.000Z",
+          "phone": "13833333333",
+          "email": "zhang@example.com",
+          "userType": "user"
+        },
+        {
+          "_id": "test_openid_004",
+          "openid": "test_openid_004",
+          "nickName": "AI研究者",
+          "avatarUrl": "https://wx.qlogo.cn/mmopen/vi_32/Q0j4TwGTfTIAD4x88ibYJ4GicK60ibXibc3HjX7ia6icZibq5ZtRiaT1jX9pibyQ/132",
+          "gender": 1,
+          "country": "中国",
+          "province": "浙江",
+          "city": "杭州",
+          "language": "zh_CN",
+          "registerTime": "2024-06-20T09:45:00.000Z",
+          "lastLoginTime": "2024-07-02T10:20:00.000Z",
+          "phone": "13844444444",
+          "email": "chen@example.com",
+          "userType": "user"
+        },
+        {
+          "_id": "admin_openid",
+          "openid": "admin_openid",
+          "nickName": "系统管理员",
+          "avatarUrl": "https://wx.qlogo.cn/mmopen/vi_32/Q0j4TwGTfTIAF4x88ibYJ4GicK60ibXibc3HjX7ia6icZibq5ZtRiaT1jX9pibyQ/132",
+          "gender": 1,
+          "country": "中国",
+          "province": "北京",
+          "city": "北京",
+          "language": "zh_CN",
+          "registerTime": "2024-05-01T08:00:00.000Z",
+          "lastLoginTime": "2024-07-05T15:30:00.000Z",
+          "phone": "13800000000",
+          "email": "admin@example.com",
+          "userType": "admin"
+        }
+      ]
+    },
+    {
+      "collectionName": "announcements",
+      "description": "公告表",
+      "indexes": [
+        {"name": "createTime", "keys": {"createTime": -1}},
+        {"name": "isTop", "keys": {"isTop": -1}}
+      ]
+    }
+  ],
+  "structure": {
+    "activities": {
+      "fields": {
+        "_id": {"type": "string", "description": "活动ID，系统自动生成"},
+        "title": {"type": "string", "description": "活动标题", "required": true},
+        "date": {"type": "date", "description": "活动日期", "required": true},
+        "time": {"type": "string", "description": "活动时间", "required": true},
+        "location": {"type": "string", "description": "活动地点", "required": true},
+        "description": {"type": "string", "description": "活动描述", "required": true},
+        "image": {"type": "string", "description": "活动图片URL"},
+        "capacity": {"type": "number", "description": "活动人数限制"},
+        "enrolledCount": {"type": "number", "description": "已报名人数", "default": 0},
+        "status": {"type": "string", "description": "活动状态", "enum": ["active", "closed", "canceled"], "default": "active"},
+        "createTime": {"type": "date", "description": "创建时间", "default": "CURRENT_TIMESTAMP"},
+        "updateTime": {"type": "date", "description": "更新时间", "default": "CURRENT_TIMESTAMP"},
+        "contactInfo": {"type": "object", "description": "联系方式", "properties": {"phone": {"type": "string"}}}
+      }
+    },
+    "registrations": {
+      "fields": {
+        "_id": {"type": "string", "description": "报名记录ID，系统自动生成"},
+        "activityId": {"type": "string", "description": "关联的活动ID", "required": true},
+        "activityTitle": {"type": "string", "description": "活动标题，冗余存储"},
+        "openid": {"type": "string", "description": "用户openid", "required": true},
+        "userInfo": {"type": "object", "description": "用户基本信息", "properties": {
+          "nickName": {"type": "string"},
+          "avatarUrl": {"type": "string"}
+        }},
+        "name": {"type": "string", "description": "真实姓名", "required": true},
+        "phone": {"type": "string", "description": "手机号码", "required": true},
+        "email": {"type": "string", "description": "邮箱地址"},
+        "company": {"type": "string", "description": "公司/组织"},
+        "position": {"type": "string", "description": "职位"},
+        "remark": {"type": "string", "description": "备注信息"},
+        "registrationTime": {"type": "date", "description": "报名时间", "default": "CURRENT_TIMESTAMP"},
+        "status": {"type": "string", "description": "报名状态", "enum": ["pending", "approved", "rejected", "canceled"], "default": "pending"},
+        "createTime": {"type": "date", "description": "创建时间", "default": "CURRENT_TIMESTAMP"},
+        "updateTime": {"type": "date", "description": "更新时间", "default": "CURRENT_TIMESTAMP"}
+      }
+    },
+    "users": {
+      "fields": {
+        "_id": {"type": "string", "description": "用户ID，通常与openid相同", "required": true},
+        "openid": {"type": "string", "description": "用户openid", "required": true, "unique": true},
+        "unionid": {"type": "string", "description": "用户unionid"},
+        "nickName": {"type": "string", "description": "用户昵称"},
+        "avatarUrl": {"type": "string", "description": "头像URL"},
+        "gender": {"type": "number", "description": "性别，0未知，1男，2女"},
+        "country": {"type": "string", "description": "国家"},
+        "province": {"type": "string", "description": "省份"},
+        "city": {"type": "string", "description": "城市"},
+        "language": {"type": "string", "description": "语言"},
+        "registerTime": {"type": "date", "description": "注册时间", "default": "CURRENT_TIMESTAMP"},
+        "lastLoginTime": {"type": "date", "description": "最后登录时间", "default": "CURRENT_TIMESTAMP"},
+        "phone": {"type": "string", "description": "手机号码"},
+        "email": {"type": "string", "description": "邮箱地址"},
+        "userType": {"type": "string", "description": "用户类型", "enum": ["user", "admin"], "default": "user"}
+      }
+    }
+  },
+  "permissions": {
+    "activities": {
+      "read": "auth != null",
+      "write": "auth != null && (resource.openid == auth.openid || auth.userType == 'admin')",
+      "update": "auth != null && (resource.openid == auth.openid || auth.userType == 'admin')",
+      "delete": "auth != null && (resource.openid == auth.openid || auth.userType == 'admin')"
+    },
+    "registrations": {
+      "read": "auth != null && (resource.openid == auth.openid || auth.userType == 'admin')",
+      "write": "auth != null && resource.openid == auth.openid",
+      "update": "auth != null && (resource.openid == auth.openid || auth.userType == 'admin')",
+      "delete": "auth != null && (resource.openid == auth.openid || auth.userType == 'admin')"
+    },
+    "users": {
+      "read": "auth != null && resource.openid == auth.openid",
+      "write": "auth != null && resource.openid == auth.openid",
+      "update": "auth != null && resource.openid == auth.openid",
+      "delete": "auth != null && auth.userType == 'admin'"
+    }
+  }
+}

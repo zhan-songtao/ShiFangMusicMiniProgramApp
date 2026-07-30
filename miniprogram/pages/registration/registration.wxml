@@ -1,0 +1,54 @@
+<view class="page-dark">
+  <view class="header">
+    <view class="back-btn" bindtap="goBack"><text>‹</text></view>
+    <text class="title">活动报名</text>
+    <view class="spacer"></view>
+  </view>
+
+  <view wx:if="{{isLoading}}" class="loading">
+    <view class="spinner"></view><text>加载中...</text>
+  </view>
+
+  <scroll-view wx:else scroll-y class="body" enhanced show-scrollbar="{{false}}">
+    <view class="sum-card" wx:if="{{activity}}">
+      <text class="sum-title">{{activity.title}}</text>
+      <text class="sum-date" wx:if="{{activity.date}}">📅 {{activity.date}} {{activity.time || ''}}</text>
+      <text class="sum-loc" wx:if="{{activity.location}}">📍 {{activity.location}}</text>
+    </view>
+
+    <text class="form-head">请填写以下信息完成报名</text>
+
+    <view class="form-card">
+      <view class="field">
+        <text class="label">姓名 <text class="req">*</text></text>
+        <input class="input" placeholder="请输入真实姓名" value="{{formData.name}}" data-field="name" bindinput="onInputChange"/>
+      </view>
+      <view class="field">
+        <text class="label">手机号 <text class="req">*</text></text>
+        <input class="input" type="number" placeholder="请输入手机号码" value="{{formData.phone}}" data-field="phone" bindinput="onInputChange" maxlength="11"/>
+      </view>
+      <view class="field">
+        <text class="label">邮箱</text>
+        <input class="input" placeholder="请输入邮箱（选填）" value="{{formData.email}}" data-field="email" bindinput="onInputChange"/>
+      </view>
+      <view class="field">
+        <text class="label">公司</text>
+        <input class="input" placeholder="请输入公司或组织" value="{{formData.company}}" data-field="company" bindinput="onInputChange"/>
+      </view>
+      <view class="field">
+        <text class="label">职位</text>
+        <input class="input" placeholder="请输入职位" value="{{formData.position}}" data-field="position" bindinput="onInputChange"/>
+      </view>
+      <view class="field">
+        <text class="label">备注</text>
+        <textarea class="textarea" placeholder="备注信息（选填）" value="{{formData.remark}}" data-field="remark" bindinput="onInputChange"/>
+      </view>
+    </view>
+
+    <view class="actions">
+      <button class="reset-btn" bindtap="resetForm">重置</button>
+      <button class="submit-btn" bindtap="submitForm" disabled="{{isSubmitting}}">{{isSubmitting ? '提交中...' : '提交报名'}}</button>
+    </view>
+    <view class="bottom-pad"></view>
+  </scroll-view>
+</view>

@@ -1,0 +1,43 @@
+<view class="page-messages {{theme === 'dark' ? 'dark-mode' : ''}}">
+  <view class="header">
+    <text class="header-title">消息中心</text>
+  </view>
+
+  <!-- Tab bar -->
+  <scroll-view scroll-x class="msg-tabs" enhanced show-scrollbar="{{false}}">
+    <view class="msg-tab {{activeTab === item.key ? 'active' : ''}}"
+      wx:for="{{tabs}}" wx:key="key"
+      data-tab="{{item.key}}" bindtap="onTabChange">
+      <text>{{item.label}}</text>
+      <view class="tab-badge" wx:if="{{item.unread > 0}}">{{item.unread > 99 ? '99+' : item.unread}}</view>
+    </view>
+  </scroll-view>
+
+  <!-- Message list -->
+  <view class="msg-list" wx:if="{{!loading && messages.length > 0}}">
+    <view class="msg-card {{!item.isRead ? 'unread' : ''}}"
+      wx:for="{{messages}}" wx:key="_id"
+      data-id="{{item._id}}" data-announcement="{{item.isAnnouncement}}"
+      bindtap="onMessageClick">
+      <view class="msg-icon">
+        <text wx:if="{{item.type === 'announcement'}}">📢</text>
+        <text wx:elif="{{item.type === 'system'}}">📢</text>
+        <text wx:elif="{{item.type === 'audit'}}">📋</text>
+        <text wx:elif="{{item.type === 'activity'}}">🎵</text>
+        <text wx:elif="{{item.type === 'registration'}}">📝</text>
+        <text wx:else>📩</text>
+      </view>
+      <view class="msg-body">
+        <text class="msg-title">{{item.title}}</text>
+        <text class="msg-content">{{item.content}}</text>
+        <text class="msg-time">{{item.createTime}}</text>
+      </view>
+      <view class="msg-badge" wx:if="{{!item.isRead}}"></view>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{!loading && messages.length === 0}}">
+    <text class="empty-icon">📭</text>
+    <text class="empty-text">暂无消息</text>
+  </view>
+</view>

@@ -1,0 +1,33 @@
+<view class="page-orders {{theme === 'dark' ? 'dark-mode' : ''}}">
+  <view class="brand-header">
+    <text class="brand-title">我的订单</text>
+  </view>
+
+  <view class="tabs">
+    <view
+      wx:for="{{tabs}}"
+      wx:key="index"
+      class="tab {{activeTab === item ? 'active' : ''}}"
+      data-tab="{{item}}"
+      bindtap="switchTab"
+    ><text>{{item}}</text></view>
+  </view>
+
+  <view class="order-list" wx:if="{{!loading && orders.length > 0}}">
+    <view class="order-card" wx:for="{{orders}}" wx:key="_id">
+      <view class="order-header">
+        <text class="order-title">{{item.activityTitle || '活动报名'}}</text>
+        <text class="order-status {{item.status}}">{{item.status === 'pending' ? '待支付' : item.status === 'completed' ? '已完成' : '已取消'}}</text>
+      </view>
+      <view class="order-body">
+        <text class="order-amount">¥{{item.amount || 0}}</text>
+        <text class="order-time">{{item.createTime}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{!loading && orders.length === 0}}">
+    <text class="empty-icon">📦</text>
+    <text class="empty-text">暂无订单</text>
+  </view>
+</view>

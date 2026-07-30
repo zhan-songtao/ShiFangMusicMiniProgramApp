@@ -1,0 +1,14 @@
+<view class="container">
+  <view class="login-box">
+    <view class="title">管理员登录</view>
+    <view class="form-item">
+      <text class="label">用户名</text>
+      <input class="input" placeholder="请输入管理员用户名" bindinput="onUsernameInput" value="{{username}}" />
+    </view>
+    <view class="form-item">
+      <text class="label">密码</text>
+      <input class="input" placeholder="请输入管理员密码" bindinput="onPasswordInput" value="{{password}}" password />
+    </view>
+    <button class="login-btn" bindtap="onLogin">登录</button>
+  </view>
+</view>

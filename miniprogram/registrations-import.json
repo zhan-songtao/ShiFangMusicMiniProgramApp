@@ -1,0 +1,202 @@
+{
+  "collectionName": "registrations",
+  "description": "报名表",
+  "indexes": [
+    {"name": "userId_activityId", "keys": {"userId": 1, "activityId": 1}, "unique": true},
+    {"name": "userId", "keys": {"userId": 1}},
+    {"name": "activityId", "keys": {"activityId": 1}},
+    {"name": "registerTime", "keys": {"registerTime": -1}}
+  ],
+  "data": [
+    {
+      "_id": "registration_001",
+      "userId": "test_openid_002",
+      "activityId": "activity_001",
+      "registerTime": "2024-07-06T14:20:00.000Z",
+      "status": "confirmed",
+      "participantInfo": {
+        "name": "李小明",
+        "phone": "13822222222",
+        "email": "li@example.com",
+        "notes": "无特殊要求"
+      },
+      "paymentStatus": "unpaid",
+      "feeAmount": 0,
+      "checkInStatus": "unchecked",
+      "checkInTime": null,
+      "cancelReason": null,
+      "refundStatus": null
+    },
+    {
+      "_id": "registration_002",  
+      "userId": "test_openid_003",
+      "activityId": "activity_001",
+      "registerTime": "2024-07-07T09:15:00.000Z",
+      "status": "confirmed",
+      "participantInfo": {
+        "name": "张小华",
+        "phone": "13833333333",
+        "email": "zhang@example.com",
+        "notes": "希望能分到前端开发组"
+      },
+      "paymentStatus": "unpaid",
+      "feeAmount": 0,
+      "checkInStatus": "unchecked",
+      "checkInTime": null,
+      "cancelReason": null,
+      "refundStatus": null
+    },
+    {
+      "_id": "registration_003",
+      "userId": "test_openid_001",
+      "activityId": "activity_002",
+      "registerTime": "2024-07-08T11:30:00.000Z",
+      "status": "confirmed",
+      "participantInfo": {
+        "name": "王大伟",
+        "phone": "13811111111",
+        "email": "wang@example.com",
+        "notes": "已携带设计作品"
+      },
+      "paymentStatus": "paid",
+      "feeAmount": 199,
+      "checkInStatus": "unchecked",
+      "checkInTime": null,
+      "cancelReason": null,
+      "refundStatus": null
+    },
+    {
+      "_id": "registration_004",
+      "userId": "test_openid_002",
+      "activityId": "activity_002",
+      "registerTime": "2024-07-09T16:45:00.000Z",
+      "status": "confirmed",
+      "participantInfo": {
+        "name": "李小明",
+        "phone": "13822222222",
+        "email": "li@example.com",
+        "notes": "初学者，希望得到指导"
+      },
+      "paymentStatus": "paid",
+      "feeAmount": 199,
+      "checkInStatus": "unchecked",
+      "checkInTime": null,
+      "cancelReason": null,
+      "refundStatus": null
+    },
+    {
+      "_id": "registration_005",
+      "userId": "test_openid_001",
+      "activityId": "activity_003",
+      "registerTime": "2024-07-10T10:20:00.000Z",
+      "status": "confirmed",
+      "participantInfo": {
+        "name": "王大伟",
+        "phone": "13811111111",
+        "email": "wang@example.com",
+        "notes": "对机器学习特别感兴趣"
+      },
+      "paymentStatus": "unpaid",
+      "feeAmount": 0,
+      "checkInStatus": "unchecked",
+      "checkInTime": null,
+      "cancelReason": null,
+      "refundStatus": null
+    },
+    {
+      "_id": "registration_006",
+      "userId": "test_openid_003",
+      "activityId": "activity_003",
+      "registerTime": "2024-07-11T13:10:00.000Z",
+      "status": "confirmed",
+      "participantInfo": {
+        "name": "张小华",
+        "phone": "13833333333",
+        "email": "zhang@example.com",
+        "notes": "AI产品设计师，想了解技术边界"
+      },
+      "paymentStatus": "unpaid",
+      "feeAmount": 0,
+      "checkInStatus": "unchecked",
+      "checkInTime": null,
+      "cancelReason": null,
+      "refundStatus": null
+    },
+    {
+      "_id": "registration_007",
+      "userId": "test_openid_004",
+      "activityId": "activity_003",
+      "registerTime": "2024-07-12T09:30:00.000Z",
+      "status": "cancelled",
+      "participantInfo": {
+        "name": "陈志强",
+        "phone": "13844444444",
+        "email": "chen@example.com",
+        "notes": "无"
+      },
+      "paymentStatus": "unpaid",
+      "feeAmount": 0,
+      "checkInStatus": "unchecked",
+      "checkInTime": null,
+      "cancelReason": "临时有事无法参加",
+      "refundStatus": null
+    },
+    {
+      "_id": "registration_008",
+      "userId": "test_openid_001",
+      "activityId": "activity_004",
+      "registerTime": "2024-07-13T17:45:00.000Z",
+      "status": "confirmed",
+      "participantInfo": {
+        "name": "王大伟",
+        "phone": "13811111111",
+        "email": "wang@example.com",
+        "notes": "需要瑜伽垫"
+      },
+      "paymentStatus": "paid",
+      "feeAmount": 50,
+      "checkInStatus": "checked",
+      "checkInTime": "2024-07-13T18:15:00.000Z",
+      "cancelReason": null,
+      "refundStatus": null
+    },
+    {
+      "_id": "registration_009",
+      "userId": "test_openid_002",
+      "activityId": "activity_004",
+      "registerTime": "2024-07-13T17:50:00.000Z",
+      "status": "confirmed",
+      "participantInfo": {
+        "name": "李小明",
+        "phone": "13822222222",
+        "email": "li@example.com",
+        "notes": "无"
+      },
+      "paymentStatus": "paid",
+      "feeAmount": 50,
+      "checkInStatus": "checked",
+      "checkInTime": "2024-07-13T18:20:00.000Z",
+      "cancelReason": null,
+      "refundStatus": null
+    },
+    {
+      "_id": "registration_010",
+      "userId": "test_openid_003",
+      "activityId": "activity_005",
+      "registerTime": "2024-07-14T15:20:00.000Z",
+      "status": "confirmed",
+      "participantInfo": {
+        "name": "张小华",
+        "phone": "13833333333",
+        "email": "zhang@example.com",
+        "notes": "已购买书籍，需要签名"
+      },
+      "paymentStatus": "unpaid",
+      "feeAmount": 0,
+      "checkInStatus": "unchecked",
+      "checkInTime": null,
+      "cancelReason": null,
+      "refundStatus": null
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+<!-- pages/profile/profile.wxml -->
+<view class="profile-container">
+  <view class="title">完善个人资料</view>
+  
+  <!-- 头像选择 -->
+  <view class="avatar-section">
+    <text class="label">头像</text>
+    <button class="avatar-button" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar">
+      <image class="avatar" src="{{avatarUrl || defaultAvatar}}" binderror="onAvatarError"></image>
+      <view class="avatar-tip">点击更换头像</view>
+    </button>
+  </view>
+  
+  <!-- 昵称输入 -->
+  <view class="nickname-section">
+    <text class="label">昵称</text>
+    <input 
+      class="nickname-input" 
+      type="nickname" 
+      placeholder="请输入昵称" 
+      value="{{nickname}}" 
+      bindinput="onNicknameInput"
+      placeholder-class="placeholder" 
+    />
+  </view>
+  
+  <!-- 提交按钮 -->
+  <button class="submit-btn" bindtap="handleSubmit">保存</button>
+  <button class="skip-btn" bindtap="handleSkip">跳过</button>
+</view>

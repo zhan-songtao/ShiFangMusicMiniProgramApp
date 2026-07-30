@@ -1,0 +1,69 @@
+.page-regs { min-height: 100vh; background: var(--color-bg); display: flex; flex-direction: column; }
+
+.header {
+  display: flex; align-items: center; padding: 24rpx 24rpx;
+  background: var(--color-card); border-bottom: 1rpx solid var(--border-color);
+}
+.back-btn {
+  width: 56rpx; height: 56rpx; background: rgba(0,0,0,0.04);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+}
+.back-btn text { font-size: 40rpx; color: var(--color-title); font-weight: 300; }
+.title { flex: 1; font-size: 34rpx; font-weight: 700; color: var(--color-title); text-align: center; }
+.spacer { width: 56rpx; }
+
+.search-box { display: flex; align-items: center; margin: 20rpx 24rpx; background: var(--color-card); border-radius: 24rpx; padding: 8rpx 20rpx; box-shadow: var(--shadow-card); }
+.search-icon { font-size: 28rpx; color: var(--color-secondary); margin-right: 12rpx; }
+.search-input { flex: 1; font-size: 28rpx; color: var(--color-title); height: 72rpx; }
+
+.tabs-scroll { padding: 0 24rpx; margin-bottom: 16rpx; }
+.tabs { display: flex; gap: 12rpx; }
+.tab {
+  padding: 14rpx 28rpx; border-radius: 24rpx; font-size: 26rpx;
+  color: var(--color-secondary); background: var(--color-card); white-space: nowrap; flex-shrink: 0;
+}
+.tab.active { background: var(--color-brand); color: #1F2329; font-weight: 700; }
+
+.state { display: flex; flex-direction: column; align-items: center; padding-top: 50vh; color: var(--color-secondary); }
+.state-icon { font-size: 100rpx; margin-bottom: 20rpx; opacity: 0.5; }
+.state-text { font-size: 28rpx; }
+.spinner {
+  width: 52rpx; height: 52rpx; border: 4rpx solid var(--border-color);
+  border-top-color: var(--color-brand); border-radius: 50%; animation: spin 0.7s linear infinite; margin-bottom: 20rpx;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.list { flex: 1; padding: 0 24rpx; }
+.card { background: var(--color-card); border-radius: var(--radius-card); overflow: hidden; margin-bottom: 16rpx; box-shadow: var(--shadow-card); }
+.card-inner { display: flex; padding: 20rpx; }
+.card-img { width: 160rpx; height: 160rpx; border-radius: 12rpx; flex-shrink: 0; background: #eee; }
+.card-body { flex: 1; margin-left: 20rpx; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
+.card-title { font-size: 28rpx; font-weight: 700; color: var(--color-title); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 6rpx; }
+.card-status { display: inline-block; padding: 2rpx 12rpx; border-radius: 8rpx; font-size: 20rpx; font-weight: 600; align-self: flex-start; margin-bottom: 6rpx; }
+.card-status.pending { background: #FFF7E8; color: #FA8C16; }
+.card-status.confirmed { background: #E8FFEA; color: #00B42A; }
+.card-status.cancelled { background: #FFECE8; color: #F53F3F; }
+.card-date, .card-loc { font-size: 22rpx; color: var(--color-secondary); display: block; margin-bottom: 2rpx; }
+.card-time { font-size: 20rpx; color: var(--color-secondary); display: block; }
+
+.card-del { border-top: 1rpx solid var(--border-color); padding: 14rpx; text-align: center; }
+.card-del text { font-size: 24rpx; color: var(--color-error); }
+
+.load-tip { text-align: center; padding: 24rpx; font-size: 24rpx; color: var(--color-secondary); }
+.bottom-pad { height: 40rpx; }
+
+/* Dark mode */
+.dark-mode .header { background: #1A1F2E; border-bottom-color: rgba(255,255,255,0.05); }
+.dark-mode .back-btn { background: rgba(255,255,255,0.06); }
+.dark-mode .back-btn text { color: #fff; }
+.dark-mode .title { color: #fff; }
+.dark-mode .search-box { background: #1A1F2E; }
+.dark-mode .search-input { color: #fff; }
+.dark-mode .tab { background: #1A1F2E; color: #888; }
+.dark-mode .tab.active { background: var(--color-brand); color: #1F2329; }
+.dark-mode .card { background: #1A1F2E; }
+.dark-mode .card-img { background: #333; }
+.dark-mode .card-title { color: #fff; }
+.dark-mode .card-status.pending { background: rgba(250,140,22,0.12); color: #FFD54F; }
+.dark-mode .card-status.confirmed { background: rgba(0,180,42,0.12); color: #69F0AE; }
+.dark-mode .card-status.cancelled { background: rgba(245,63,63,0.12); color: #FF8A80; }

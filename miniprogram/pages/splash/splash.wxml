@@ -1,0 +1,10 @@
+<view class="splash">
+  <view class="main">
+    <image class="logo" src="/images/logo.png" mode="aspectFit"/>
+    <text class="brand">拾方音乐</text>
+    <text class="slogan">发现每一场值得奔赴的现场</text>
+  </view>
+  <view class="loading-row">
+    <text class="dot">·</text><text class="dot">·</text><text class="dot">·</text>
+  </view>
+</view>

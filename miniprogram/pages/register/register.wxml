@@ -1,0 +1,47 @@
+<!-- register.wxml -->
+<view class="container">
+  <view class="register-form">
+    <!-- 用户头像上传 -->
+    <view class="avatar-section" bindtap="uploadAvatar">
+      <image class="avatar" src="{{userInfo.avatarUrl || '/images/avatar.png'}}"></image>
+      <text class="avatar-hint">点击上传头像</text>
+    </view>
+    
+    <!-- 表单输入区域 -->
+    <view class="form-group">
+      <view class="input-label">昵称</view>
+      <input class="input-field" placeholder="请填写您的昵称" value="{{userInfo.nickName}}" bindinput="onNickNameInput" />
+    </view>
+    
+    <view class="form-group">
+      <view class="input-label">性别</view>
+      <view class="picker-field" bindtap="showGenderPicker">
+        <text class="picker-text">{{userInfo.gender === 1 ? '男' : userInfo.gender === 0 ? '女' : '请选择'}}</text>
+        <text class="picker-arrow">›</text>
+      </view>
+    </view>
+    
+    <view class="form-group">
+      <view class="input-label">手机</view>
+      <view class="phone-input">
+        <input class="input-field phone-field" placeholder="未填写" model:value="{{userInfo.phoneNumber}}" />
+        <button class="get-phone-btn" bindtap="getPhoneNumber">获取手机号</button>
+      </view>
+    </view>
+    
+    <view class="form-group">
+      <view class="input-label">邮箱</view>
+      <input class="input-field" placeholder="请填写您的邮箱" model:value="{{userInfo.email}}" />
+    </view>
+    
+    <view class="form-group">
+      <view class="input-label">邀请码</view>
+      <input class="input-field" placeholder="填写邀请码" model:value="{{invitationCode}}" />
+    </view>
+    
+    <!-- 注册按钮 -->
+    <button class="register-btn" bindtap="handleRegister">注册</button>
+  </view>
+  
+  <!-- 性别选择通过wx.showActionSheet实现 -->
+</view>

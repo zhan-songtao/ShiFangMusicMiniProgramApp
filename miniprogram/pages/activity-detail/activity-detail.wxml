@@ -1,0 +1,140 @@
+<view class="page-dark">
+  <view wx:if="{{isLoading}}" class="loading">
+    <view class="spinner"></view>
+    <text>加载中...</text>
+  </view>
+
+  <block wx:else>
+    <view class="hero">
+      <image class="hero-img" src="{{activity.image || '/images/logo.png'}}" mode="aspectFill" binderror="onImageError"/>
+      <view class="hero-overlay">
+        <view class="hero-top">
+          <view class="back-btn" bindtap="goBack"><text class="back-arrow">‹</text></view>
+        </view>
+        <view class="hero-bottom">
+          <view class="hero-badge {{isEnded ? 'closed' : (isOngoing ? 'ongoing' : 'open')}}">
+            <text>{{isEnded ? '已结束' : (isOngoing ? '进行中' : (isFull ? '已报满' : '报名中'))}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <scroll-view scroll-y class="body-scroll" enhanced show-scrollbar="{{false}}">
+      <view class="title-block">
+        <text class="title">{{activity.title}}</text>
+        <view class="title-meta">
+          <text class="subtitle">{{typeMap[activity.type] || '未分类'}}</text>
+          <view class="detail-brand" wx:if="{{activity.organizer}}">🎵 {{activity.organizer}}</view>
+        </view>
+      </view>
+
+      <!-- Info list: alternating rows -->
+      <view class="info-list">
+        <view class="info-row">
+          <text class="row-label">活动时间</text>
+          <text class="row-val">{{activity.formattedDate}} {{activity.time || ''}}</text>
+        </view>
+        <view class="info-row">
+          <text class="row-label">活动地点</text>
+          <view class="row-val-wrap">
+            <text class="row-val">{{activity.location || '待定'}}</text>
+            <view class="nav-btn" wx:if="{{activity.location}}" bindtap="openNavigation">
+              <text class="nav-icon">↗</text>
+              <text class="nav-text">导航</text>
+            </view>
+          </view>
+        </view>
+        <view class="info-row">
+          <text class="row-label">活动类型</text>
+          <text class="row-val accent">{{typeMap[activity.type] || '未分类'}}</text>
+        </view>
+        <view class="info-row">
+          <text class="row-label">已报名</text>
+          <text class="row-val">{{activity.enrolledCount || 0}} / {{activity.maxParticipants || '不限'}} 人</text>
+        </view>
+      </view>
+
+      <!-- Progress -->
+      <view class="progress-row">
+        <view class="progress-bar">
+          <view class="progress-fill" style="width: {{activity.maxParticipants ? (activity.enrolledCount / activity.maxParticipants * 100) : (activity.enrolledCount > 0 ? 50 : 0)}}%"></view>
+        </view>
+        <text class="progress-text">{{activity.maxParticipants ? Math.round(activity.enrolledCount / activity.maxParticipants * 100) : 0}}%</text>
+      </view>
+
+      <!-- Tab switcher -->
+      <view class="tab-bar">
+        <view class="tab {{activeTab === 'detail' ? 'active' : ''}}" bindtap="switchTab" data-tab="detail">
+          <text>活动详情</text>
+        </view>
+        <view class="tab {{activeTab === 'organizer' ? 'active' : ''}}" bindtap="switchTab" data-tab="organizer">
+          <text>主办方</text>
+        </view>
+        <view class="tab {{activeTab === 'notice' ? 'active' : ''}}" bindtap="switchTab" data-tab="notice">
+          <text>报名须知</text>
+        </view>
+      </view>
+
+      <!-- Tab: 活动详情 -->
+      <view wx:if="{{activeTab === 'detail'}}" class="tab-content">
+        <text class="content-text">{{activity.description || '暂无详细介绍'}}</text>
+        <!-- Content images (微信群、活动照片等) -->
+        <view class="content-imgs" wx:if="{{contentImageUrls.length > 0}}">
+          <image class="content-img" wx:for="{{contentImageUrls}}" wx:key="index" src="{{item}}" mode="widthFix" bindtap="previewContentImage" data-url="{{item}}"/>
+        </view>
+      </view>
+
+      <!-- Tab: 主办方 -->
+      <view wx:if="{{activeTab === 'organizer'}}" class="tab-content">
+        <view class="org-row">
+          <text class="org-label">主办方</text>
+          <text class="org-val">{{activity.organizer || '拾方音乐'}}</text>
+        </view>
+        <view class="org-row">
+          <text class="org-label">联系人</text>
+          <text class="org-val">{{activity.contact || '暂无'}}</text>
+        </view>
+        <view class="org-row" wx:if="{{activity.phone}}">
+          <text class="org-label">联系电话</text>
+          <text class="org-val phone" bindtap="makePhoneCall" data-phone="{{activity.phone}}">{{activity.phone}}</text>
+        </view>
+      </view>
+
+      <!-- Tab: 报名须知 -->
+      <view wx:if="{{activeTab === 'notice'}}" class="tab-content">
+        <view wx:if="{{activity.rules && activity.rules.length > 0}}">
+          <view class="rule" wx:for="{{activity.rules}}" wx:key="index">
+            <view class="rule-dot"></view>
+            <text>{{item}}</text>
+          </view>
+        </view>
+        <text wx:else class="content-text">1. 请确认活动时间地点后再报名\n2. 报名成功后请准时参加\n3. 如需取消请提前告知</text>
+      </view>
+
+      <view class="bottom-spacer"></view>
+    </scroll-view>
+
+    <view class="bottom-bar">
+      <view class="bar-icons">
+        <view class="bar-icon-btn" bindtap="onShare"><text>↗</text></view>
+        <view class="bar-icon-btn" bindtap="onFavorite"><text>{{isCollected ? '❤️' : '🤍'}}</text></view>
+        <view class="bar-icon-btn" bindtap="onGeneratePoster"><text>📷</text></view>
+      </view>
+      <button wx:if="{{isRegistered}}" class="main-btn registered" bindtap="onCancelRegistration">取消报名</button>
+      <button wx:else class="main-btn {{buttonDisabled ? 'disabled' : ''}}" bindtap="handleRegistration" disabled="{{buttonDisabled}}">{{buttonText}}</button>
+    </view>
+
+    <view wx:if="{{showShareModal}}" class="modal-mask" bindtap="onCloseShareModal">
+      <view class="modal-sheet" catchtap="stopPropagation">
+        <text class="modal-title">分享活动</text>
+        <view class="modal-opts">
+          <view class="modal-opt" bindtap="onShareToFriend"><text class="opt-icon">💬</text><text>转发给朋友</text></view>
+          <view class="modal-opt" bindtap="onGeneratePoster"><text class="opt-icon">📷</text><text>生成海报</text></view>
+        </view>
+        <button class="modal-close-btn" bindtap="onCloseShareModal">关闭</button>
+      </view>
+    </view>
+
+    <canvas canvas-id="posterCanvas" style="width:{{canvasWidth}}px; height:{{canvasHeight}}px; position:fixed; left:-9999rpx;"></canvas>
+  </block>
+</view>

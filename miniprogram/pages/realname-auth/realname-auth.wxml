@@ -1,0 +1,33 @@
+<view class="page-auth {{theme === 'dark' ? 'dark-mode' : ''}}">
+  <view class="brand-header">
+    <text class="brand-title">实名认证</text>
+    <text class="brand-sub">完成实名认证后即可报名活动</text>
+  </view>
+
+  <view class="auth-card" wx:if="{{!isVerified}}">
+    <view class="form-group">
+      <text class="form-label">真实姓名</text>
+      <input class="form-input" placeholder="请输入真实姓名" value="{{realName}}" bindinput="onNameInput" />
+    </view>
+    <view class="form-group">
+      <text class="form-label">身份证号</text>
+      <input class="form-input" type="idcard" placeholder="请输入身份证号" value="{{idCard}}" bindinput="onIdCardInput" maxlength="18" />
+    </view>
+    <view class="form-notice">
+      <text>📌 您的信息仅用于活动报名身份核实，不会用于其他用途</text>
+    </view>
+    <button class="submit-btn" bindtap="submitAuth" disabled="{{isSubmitting}}">
+      {{isSubmitting ? '提交中...' : '提交认证'}}
+    </button>
+  </view>
+
+  <view class="auth-card verified" wx:else>
+    <text class="verified-icon">✅</text>
+    <text class="verified-title">已认证</text>
+    <text class="verified-desc">您的实名认证信息已提交</text>
+    <view class="verified-info">
+      <text>姓名：{{realName}}</text>
+      <text>身份证：{{maskedIdCard}}</text>
+    </view>
+  </view>
+</view>

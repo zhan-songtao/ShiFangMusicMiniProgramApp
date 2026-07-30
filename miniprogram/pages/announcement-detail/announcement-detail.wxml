@@ -1,0 +1,25 @@
+<!-- announcement-detail.wxml -->
+<view class="container">
+  <view class="announcement-detail" wx:if="{{announcement}}">
+    <view class="announcement-header">
+      <view class="announcement-title">{{announcement.title}}</view>
+      <view class="announcement-meta">
+        <view class="announcement-time">{{announcement.createTime}}</view>
+        <view class="announcement-top" wx:if="{{announcement.isTop}}">置顶</view>
+      </view>
+    </view>
+    
+    <view class="announcement-content">
+      {{announcement.content}}
+    </view>
+  </view>
+  
+  <view class="loading" wx:if="{{loading}}">
+    <view class="loading-text">加载中...</view>
+  </view>
+  
+  <view class="error" wx:if="{{error}}">
+    <view class="error-text">{{error}}</view>
+    <button class="retry-btn" bindtap="loadAnnouncementDetail">重新加载</button>
+  </view>
+</view>

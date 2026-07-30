@@ -1,0 +1,57 @@
+.page-messages { min-height: 100vh; background: var(--color-bg); }
+
+.header {
+  background: linear-gradient(180deg, #1A1A1A 0%, #1A1A1A 100%);
+  padding: 24rpx 32rpx; padding-top: 12rpx;
+}
+.header-title { font-size: 36rpx; font-weight: 700; color: #FFFFFF; }
+
+/* Tabs */
+.msg-tabs {
+  display: flex; white-space: nowrap; padding: 16rpx 24rpx;
+  background: var(--color-bg);
+}
+.msg-tab {
+  display: inline-flex; align-items: center; gap: 6rpx;
+  font-size: 24rpx; color: var(--color-secondary);
+  padding: 10rpx 20rpx; border-radius: 32rpx; margin-right: 12rpx;
+  background: var(--color-card);
+}
+.msg-tab.active { background: var(--color-brand); color: #1F2329; font-weight: 600; }
+.tab-badge {
+  min-width: 28rpx; height: 28rpx; border-radius: 14rpx;
+  background: #F53F3F; color: #fff; font-size: 18rpx;
+  display: flex; align-items: center; justify-content: center; padding: 0 6rpx;
+}
+
+/* List */
+.msg-list { padding: 0 24rpx; }
+
+.msg-card {
+  display: flex; align-items: flex-start; background: var(--color-card);
+  border-radius: var(--radius-card); padding: 24rpx; margin-bottom: 12rpx;
+  box-shadow: var(--shadow-card); position: relative;
+}
+.msg-card.unread { border-left: 6rpx solid var(--color-title); }
+.msg-icon { font-size: 40rpx; margin-right: 16rpx; flex-shrink: 0; }
+.msg-body { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.msg-title { font-size: 28rpx; font-weight: 600; color: var(--color-title); margin-bottom: 6rpx; }
+.msg-content {
+  font-size: 24rpx; color: var(--color-body); margin-bottom: 6rpx;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.msg-time { font-size: 20rpx; color: var(--color-secondary); }
+
+.msg-badge {
+  width: 12rpx; height: 12rpx; background: #F53F3F; border-radius: 50%;
+  position: absolute; top: 28rpx; right: 24rpx;
+}
+
+/* Empty */
+.empty { display: flex; flex-direction: column; align-items: center; justify-content: center; padding-top: 200rpx; }
+.empty-icon { font-size: 100rpx; margin-bottom: 24rpx; }
+.empty-text { font-size: 28rpx; color: var(--color-secondary); }
+
+/* Dark mode */
+.dark-mode .msg-tab { background: #1A1F2E; }
+.dark-mode .msg-tab.active { background: var(--color-brand); color: #1F2329; }

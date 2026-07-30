@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__zai-mcp-server__analyze_image",
+      "mcp__zai-mcp-server__extract_text_from_screenshot",
+      "mcp__zai-mcp-server__ui_to_artifact",
+      "Bash(python3 -c \"from PIL import Image; print\\('Pillow available'\\)\")",
+      "Bash(python -c \"from PIL import Image; print\\('Pillow available'\\)\")",
+      "Bash(python *)",
+      "Bash(rm fix_poster.py)",
+      "Bash(rm -f activity-detail.js.bak)",
+      "Bash(rm -rf pages/example)",
+      "Bash(rm -f pages/register/index.js pages/register/index.wxml pages/register/index.wxss pages/register/index.json)",
+      "Bash(rm -f utils/upload_image_tool.js utils/practical_upload_tool.js)",
+      "Bash(rm -rf cloudfunctions/quickstartFunctions)",
+      "Bash(git ls-remote *)",
+      "Bash(awk -F. '{print $NF}')"
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+<view class="page">
+  <view class="nav">
+    <view class="nav-back" bindtap="goBack"><text>‹</text></view>
+    <text class="nav-title">我的活动</text>
+    <view class="nav-spacer"></view>
+  </view>
+
+  <!-- Stats -->
+  <view class="stats-row" wx:if="{{!loading}}">
+    <view class="stat"><text class="sn">{{stats.total}}</text><text class="sl">总活动</text></view>
+    <view class="stat"><text class="sn green">{{stats.published}}</text><text class="sl">已发布</text></view>
+    <view class="stat"><text class="sn yellow">{{stats.pending}}</text><text class="sl">审核中</text></view>
+    <view class="stat"><text class="sn gray">{{stats.ended}}</text><text class="sl">已结束</text></view>
+  </view>
+
+  <!-- Tabs -->
+  <scroll-view scroll-x class="tabs-scroll" enhanced show-scrollbar="{{false}}">
+    <view class="tabs">
+      <view class="tab {{activeTab===item.key?'active':''}}" wx:for="{{tabs}}" wx:key="key" bindtap="switchTab" data-key="{{item.key}}">{{item.label}}</view>
+    </view>
+  </scroll-view>
+
+  <!-- Loading -->
+  <view wx:if="{{loading}}" class="loading"><text>加载中...</text></view>
+
+  <!-- Empty -->
+  <view wx:elif="{{filteredList.length === 0}}" class="empty">
+    <text class="empty-icon">✦</text>
+    <text class="empty-text">还没有发布活动</text>
+    <text class="empty-sub">去创建第一场精彩活动吧</text>
+    <button class="empty-btn" bindtap="goPublish">立即发布活动</button>
+  </view>
+
+  <!-- Activity Cards -->
+  <scroll-view wx:else scroll-y class="list" enhanced show-scrollbar="{{false}}" bindscroll="onScroll">
+    <view class="card" wx:for="{{filteredList}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+      <image class="card-img" src="{{item.image || '/images/logo.png'}}" mode="aspectFill"/>
+      <view class="card-body">
+        <view class="card-top">
+          <text class="card-title">{{item.title}}</text>
+          <view class="card-status {{item.auditStatus === 'pending' ? 'pending' : item.status === 'active' ? 'published' : item.status === 'draft' ? 'draft' : 'ended'}}">
+            {{item.auditStatus === 'pending' ? '审核中' : item.status === 'active' ? '已发布' : item.status === 'draft' ? '草稿' : '已结束'}}
+          </view>
+        </view>
+        <text class="card-meta">{{item.date}} {{item.timeRange}} · {{item.location || ''}}</text>
+        <view class="card-foot">
+          <text class="cf-item">报名 {{item.enrolledCount || 0}}</text>
+          <view class="card-actions">
+            <text class="ca-btn cancel" wx:if="{{item.status === 'active'}}" catchtap="cancelActivity" data-id="{{item.id}}">取消活动</text>
+            <text class="ca-btn del" catchtap="deleteActivity" data-id="{{item.id}}">删除</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="bottom-pad"></view>
+  </scroll-view>
+
+  <!-- Floating publish button -->
+  <view class="float-btn {{showFloat ? '' : 'hidden'}}" bindtap="goPublish">
+    <text class="float-icon">＋</text>
+    <text class="float-text">发布</text>
+  </view>
+</view>

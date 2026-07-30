@@ -1,0 +1,99 @@
+/* pages/profile/profile.wxss */
+.profile-container {
+  padding: 40rpx;
+  background: #f5f5f5;
+  min-height: 100vh;
+}
+
+.title {
+  font-size: 48rpx;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 60rpx;
+  color: #333;
+}
+
+.avatar-section {
+  background: white;
+  padding: 40rpx;
+  border-radius: 20rpx;
+  margin-bottom: 30rpx;
+}
+
+.label {
+  font-size: 32rpx;
+  color: #666;
+  display: block;
+  margin-bottom: 20rpx;
+}
+
+.avatar-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.avatar-button::after {
+  border: none;
+}
+
+.avatar {
+  width: 180rpx;
+  height: 180rpx;
+  border-radius: 50%;
+  border: 4rpx solid #eee;
+}
+
+.avatar-tip {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 20rpx;
+}
+
+.nickname-section {
+  background: white;
+  padding: 40rpx;
+  border-radius: 20rpx;
+  margin-bottom: 30rpx;
+}
+
+.nickname-input {
+  width: 100%;
+  height: 80rpx;
+  border: 2rpx solid #eee;
+  border-radius: 10rpx;
+  padding: 0 20rpx;
+  font-size: 28rpx;
+  margin-top: 20rpx;
+}
+
+.placeholder {
+  color: #ccc;
+}
+
+.submit-btn {
+  width: 100%;
+  height: 90rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 45rpx;
+  font-size: 32rpx;
+  margin-top: 60rpx;
+}
+
+.skip-btn {
+  width: 100%;
+  height: 90rpx;
+  background: transparent;
+  color: #999;
+  border: none;
+  font-size: 28rpx;
+  margin-top: 20rpx;
+}
+
+.skip-btn::after {
+  border: none;
+}

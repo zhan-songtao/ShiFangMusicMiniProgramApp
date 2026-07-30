@@ -1,0 +1,63 @@
+.page { min-height: 100vh; background: #F7F8FA; display: flex; flex-direction: column; }
+.nav { display: flex; align-items: center; padding: 20rpx 20rpx; background: #fff; box-sizing: border-box; }
+.nav-back { width: 56rpx; height: 56rpx; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
+.nav-back text { font-size: 44rpx; color: #222; font-weight: 300; }
+.nav-title { flex: 1; font-size: 34rpx; font-weight: 700; color: #222; text-align: center; }
+.nav-spacer { width: 56rpx; }
+
+/* Stats */
+.stats-row { display: flex; gap: 10rpx; padding: 16rpx 24rpx; background: #fff; }
+.stat { flex: 1; text-align: center; padding: 12rpx 0; }
+.sn { font-size: 34rpx; font-weight: 800; color: #222; display: block; }
+.sn.green { color: #52c41a; } .sn.yellow { color: #faad14; } .sn.gray { color: #999; }
+.sl { font-size: 20rpx; color: #999; margin-top: 2rpx; display: block; }
+
+/* Tabs */
+.tabs-scroll { padding: 16rpx 24rpx; background: #fff; border-bottom: 1rpx solid #f0f0f0; }
+.tabs { display: flex; gap: 12rpx; }
+.tab { padding: 12rpx 28rpx; border-radius: 24rpx; font-size: 26rpx; color: #666; background: #f5f5f5; white-space: nowrap; }
+.tab.active { background: #D9FF37; color: #222; font-weight: 700; }
+
+/* Loading / Empty */
+.loading { display: flex; align-items: center; justify-content: center; padding: 200rpx 0; color: #999; }
+.empty { display: flex; flex-direction: column; align-items: center; padding: 120rpx 0; }
+.empty-icon { font-size: 80rpx; margin-bottom: 16rpx; opacity: 0.3; }
+.empty-text { font-size: 28rpx; color: #666; }
+.empty-sub { font-size: 24rpx; color: #999; margin: 8rpx 0 28rpx; }
+.empty-btn { background: #D9FF37; color: #222; padding: 16rpx 48rpx; border-radius: 28rpx; font-size: 28rpx; font-weight: 700; border: none; }
+
+/* Cards */
+.list { flex: 1; padding: 16rpx 24rpx; box-sizing: border-box; }
+.card { display: flex; background: #fff; border-radius: 20rpx; padding: 16rpx; margin-bottom: 16rpx; box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.03); box-sizing: border-box; }
+.card:active { transform: scale(0.98); }
+.card-img { width: 160rpx; height: 120rpx; border-radius: 12rpx; flex-shrink: 0; background: #eee; }
+.card-body { flex: 1; margin-left: 16rpx; min-width: 0; display: flex; flex-direction: column; }
+.card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4rpx; }
+.card-title { font-size: 28rpx; font-weight: 700; color: #222; flex: 1; margin-right: 8rpx; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.card-status { font-size: 20rpx; padding: 2rpx 10rpx; border-radius: 6rpx; font-weight: 600; flex-shrink: 0; }
+.card-status.published { background: rgba(82,196,26,0.1); color: #52c41a; }
+.card-status.pending { background: rgba(250,173,20,0.1); color: #faad14; }
+.card-status.draft { background: rgba(0,0,0,0.05); color: #999; }
+.card-status.ended { background: rgba(0,0,0,0.05); color: #999; }
+
+.card-meta { font-size: 22rpx; color: #999; display: block; margin-bottom: 4rpx; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card-foot { display: flex; justify-content: space-between; align-items: center; margin-top: auto; }
+.cf-item { font-size: 22rpx; color: #D9FF37; font-weight: 600; }
+.card-actions { display: flex; gap: 12rpx; }
+.ca-btn { font-size: 22rpx; padding: 4rpx 14rpx; border-radius: 6rpx; }
+.ca-btn.cancel { color: #FA8C16; background: rgba(250,140,22,0.08); }
+.ca-btn.del { color: #ff6b6b; background: rgba(255,107,107,0.08); }
+
+.bottom-pad { height: 140rpx; }
+
+/* Float button */
+.float-btn {
+  position: fixed; bottom: 180rpx; right: 32rpx;
+  background: #D9FF37; border-radius: 48rpx; padding: 16rpx 28rpx;
+  display: flex; align-items: center; gap: 8rpx;
+  box-shadow: 0 6rpx 20rpx rgba(217,255,55,0.35);
+  transition: opacity 0.2s, transform 0.2s; z-index: 50;
+}
+.float-btn.hidden { opacity: 0; transform: translateY(40rpx); pointer-events: none; }
+.float-icon { font-size: 36rpx; color: #222; font-weight: 600; }
+.float-text { font-size: 26rpx; color: #222; font-weight: 700; }

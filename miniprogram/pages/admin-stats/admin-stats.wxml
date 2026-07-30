@@ -1,0 +1,76 @@
+<view class="page-container">
+  <view class="brand-header">
+    <text class="header-title">数据统计</text>
+    <button class="logout-btn" bindtap="onLogout">退出</button>
+  </view>
+
+  <view wx:if="{{isLoading}}" class="loading">
+    <view class="spinner"></view>
+    <text>加载中...</text>
+  </view>
+
+  <view wx:elif="{{error}}" class="error">
+    <text class="error-text">{{error}}</text>
+    <button class="retry-btn" bindtap="refreshData">重试</button>
+  </view>
+
+  <scroll-view wx:else scroll-y class="content" enhanced show-scrollbar="{{false}}">
+    <!-- Overview cards -->
+    <view class="cards-row">
+      <view class="stat-card">
+        <text class="stat-num">{{stats.totalActivities}}</text>
+        <text class="stat-lbl">总活动</text>
+      </view>
+      <view class="stat-card">
+        <text class="stat-num">{{stats.totalUsers}}</text>
+        <text class="stat-lbl">总用户</text>
+      </view>
+      <view class="stat-card">
+        <text class="stat-num">{{stats.totalRegistrations}}</text>
+        <text class="stat-lbl">总报名</text>
+      </view>
+      <view class="stat-card">
+        <text class="stat-num">{{stats.activeUsers}}</text>
+        <text class="stat-lbl">活跃用户</text>
+      </view>
+    </view>
+
+    <!-- Pie chart: Activity type distribution -->
+    <view class="chart-card">
+      <text class="chart-title">活动类型分布</text>
+      <view class="pie-wrap">
+        <canvas type="2d" id="pieCanvas" class="pie-canvas"></canvas>
+        <view class="pie-legend">
+          <view class="legend-item" wx:for="{{typeData}}" wx:key="name">
+            <view class="legend-dot" style="background: {{item.color}}"></view>
+            <text class="legend-name">{{item.name}}</text>
+            <text class="legend-val">{{item.value}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- Bar chart: Top registrations -->
+    <view class="chart-card">
+      <text class="chart-title">活动报名排行</text>
+      <view class="bar-wrap">
+        <view class="bar-row" wx:for="{{regRank}}" wx:key="name">
+          <text class="bar-name">{{item.name}}</text>
+          <view class="bar-track">
+            <view class="bar-fill" style="width: {{item.pct}}%; background: {{item.color}}"></view>
+          </view>
+          <text class="bar-num">{{item.value}}</text>
+        </view>
+        <view wx:if="{{regRank.length === 0}}" class="chart-empty">暂无数据</view>
+      </view>
+    </view>
+
+    <!-- Actions -->
+    <view class="actions">
+      <button class="refresh-btn" bindtap="refreshData">刷新数据</button>
+      <button class="back-btn" bindtap="goBack">返回</button>
+    </view>
+
+    <view class="safe-bottom"></view>
+  </scroll-view>
+</view>

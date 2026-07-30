@@ -1,0 +1,137 @@
+<!-- mine.wxml -->
+<view class="page-mine {{theme === 'dark' ? 'dark-mode' : ''}}">
+  <!-- Brand header with user info -->
+  <view class="profile-header">
+    <view class="header-bg" bindtap="onBrandTitleTap"></view>
+    <view class="profile-content">
+      <block wx:if="{{!isLoggedIn}}">
+        <button class="login-prompt" bindtap="onLogin">
+          <view class="avatar-placeholder">
+            <text class="avatar-emoji">👤</text>
+          </view>
+          <view class="profile-text">
+            <text class="profile-name">点击登录</text>
+            <text class="profile-sub">登录解锁更多功能</text>
+          </view>
+        </button>
+      </block>
+      <block wx:else>
+        <view class="profile-info" bindtap="onUserInfoTap">
+          <image
+            class="avatar"
+            src="{{userInfo.avatarUrl || '/images/logo.png'}}"
+            binderror="onAvatarError"
+          ></image>
+          <view class="profile-text">
+            <text class="profile-name">{{userInfo.nickName || nickName || '用户'}}</text>
+            <text class="profile-sub">欢迎回来 🎵</text>
+          </view>
+          <text class="edit-arrow">›</text>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <!-- Stats cards -->
+  <view class="stats-row" wx:if="{{isLoggedIn}}">
+    <view class="stat-card" bindtap="goToRegistrations">
+      <text class="stat-num">{{statistics.registrations}}</text>
+      <text class="stat-label">我的报名</text>
+    </view>
+    <view class="stat-card" bindtap="goToOrders">
+      <text class="stat-num">{{statistics.orders || 0}}</text>
+      <text class="stat-label">我的订单</text>
+    </view>
+    <view class="stat-card" bindtap="goToFavorites">
+      <text class="stat-num">{{statistics.favorites}}</text>
+      <text class="stat-label">我的收藏</text>
+    </view>
+  </view>
+
+  <!-- Entry status card -->
+  <view class="menu-section" wx:if="{{isLoggedIn}}" bindtap="goToEntryStatus">
+    <view class="entry-status-card" wx:if="{{entryStatus}}">
+      <view class="es-left">
+        <text class="es-icon">{{entryStatus === 'pending' ? '⏳' : (entryStatus === 'approved' ? '✓' : '')}}</text>
+        <view class="es-info">
+          <text class="es-title">{{entryStatus === 'pending' ? '入驻审核中' : '已认证主理人'}}</text>
+          <text class="es-sub">{{entryStatus === 'pending' ? '点击查看进度' : '进入主理人中心'}}</text>
+        </view>
+      </view>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- Menu section 1: Activity -->
+  <view class="menu-section">
+    <view class="section-header">
+      <text class="section-label">活动相关</text>
+    </view>
+    <view class="menu-card">
+      <view class="menu-item" bindtap="goToRegistrations">
+        <text class="menu-icon">📋</text>
+        <text class="menu-text">我的活动报名</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-item" bindtap="goToOrders">
+        <text class="menu-icon">📦</text>
+        <text class="menu-text">我的订单</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-item" bindtap="goToFavorites">
+        <text class="menu-icon">⭐</text>
+        <text class="menu-text">我的收藏</text>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Menu section 2: Account -->
+  <view class="menu-section">
+    <view class="section-header">
+      <text class="section-label">账户相关</text>
+    </view>
+    <view class="menu-card">
+      <view class="menu-item" bindtap="goToEditProfile" wx:if="{{isLoggedIn}}">
+        <text class="menu-icon">✏️</text>
+        <text class="menu-text">编辑个人资料</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-item" bindtap="goToRealnameAuth" wx:if="{{isLoggedIn}}">
+        <text class="menu-icon">🛡️</text>
+        <text class="menu-text">实名认证</text>
+        <view class="menu-badge" wx:if="{{!userInfo.isVerified}}">
+          <text>未认证</text>
+        </view>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-item" bindtap="goToSettings">
+        <text class="menu-icon">⚙️</text>
+        <text class="menu-text">设置</text>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Menu section 3: Other -->
+  <view class="menu-section">
+    <view class="section-header">
+      <text class="section-label">其他</text>
+    </view>
+    <view class="menu-card">
+      <view class="menu-item" bindtap="goToAbout">
+        <text class="menu-icon">ℹ️</text>
+        <text class="menu-text">关于我们</text>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Logout -->
+  <view class="logout-section" wx:if="{{isLoggedIn}}">
+    <button class="logout-btn" bindtap="onLogout">退出登录</button>
+  </view>
+
+  <!-- Bottom safe area -->
+  <view class="safe-bottom"></view>
+</view>

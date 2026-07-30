@@ -1,0 +1,28 @@
+.page-auth { min-height: 100vh; background: var(--bg-primary, #FFFFFF); }
+.brand-header { background: linear-gradient(160deg, #1A1A1A, #444444); padding: 36rpx 32rpx; border-radius: 0 0 32rpx 32rpx; }
+.brand-title { color: #FFFFFF; font-size: 38rpx; font-weight: 700; color: #FFFFFF; display: block; }
+.brand-sub { color: rgba(255,255,255,0.5); font-size: 24rpx; color: rgba(26,26,26,0.5); margin-top: 6rpx; display: block; }
+
+.auth-card { background: var(--bg-white, #fff); margin: 24rpx; border-radius: 20rpx; padding: 36rpx 28rpx; box-shadow: var(--card-shadow); }
+.auth-card.verified { display: flex; flex-direction: column; align-items: center; padding: 60rpx 28rpx; }
+
+.form-group { margin-bottom: 28rpx; }
+.form-label { font-size: 28rpx; font-weight: 600; color: var(--text-primary); display: block; margin-bottom: 12rpx; }
+.form-input { width: 100%; height: 88rpx; background: var(--bg-primary, #FFFFFF); border-radius: 16rpx; padding: 0 24rpx; font-size: 30rpx; box-sizing: border-box; color: var(--text-primary); }
+.form-notice { padding: 16rpx; background: rgba(26,26,26,0.1); border-radius: 12rpx; margin-bottom: 32rpx; }
+.form-notice text { font-size: 24rpx; color: #333333; }
+
+.submit-btn { width: 100%; height: 92rpx; background: #1A1A1A; border-radius: 46rpx; font-size: 32rpx; font-weight: 700; color: #FFFFFF; display: flex; align-items: center; justify-content: center; border: none; }
+.submit-btn[disabled] { opacity: 0.5; }
+
+.verified-icon { font-size: 100rpx; margin-bottom: 20rpx; }
+.verified-title { font-size: 36rpx; font-weight: 700; color: var(--text-primary); }
+.verified-desc { font-size: 26rpx; color: var(--text-light); margin: 8rpx 0 24rpx; }
+.verified-info { display: flex; flex-direction: column; gap: 12rpx; width: 100%; padding: 24rpx; background: var(--bg-primary, #FFFFFF); border-radius: 16rpx; }
+.verified-info text { font-size: 28rpx; color: var(--text-primary); }
+
+.dark-mode { background: #0F1419; }
+.dark-mode .brand-header { background: linear-gradient(160deg, #333333, #222222); }
+.dark-mode .auth-card { background: #1A1F2E; }
+.dark-mode .form-input { background: #333; color: #fff; }
+.dark-mode .verified-info { background: #333; }

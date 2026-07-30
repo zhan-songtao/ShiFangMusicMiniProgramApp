@@ -1,0 +1,55 @@
+<!-- activities.wxml -->
+<view class="container">
+  <view class="header">
+    <text class="title">活动列表</text>
+  </view>
+  
+  <!-- 分类标签栏 -->
+  <view class="category-tabs">
+    <view 
+      wx:for="{{categories}}" 
+      wx:key="id" 
+      class="category-tab {{activeCategory === item.id ? 'active' : ''}}" 
+      bindtap="onCategoryChange" 
+      data-id="{{item.id}}"
+    >
+      {{item.name}}
+    </view>
+  </view>
+  
+  <view class="activities-list">
+    <block wx:if="{{activities.length > 0}}">
+      <view 
+        class="activity-item" 
+        wx:for="{{activities}}" 
+        wx:key="id"
+        bindtap="goToActivityDetail"
+        data-id="{{item.id}}"
+      >
+        <view class="activity-image">
+          <image src="{{item.cover}}" mode="aspectFill"></image>
+        </view>
+        <view class="activity-info">
+          <view class="activity-title">{{item.title}}</view>
+          <view class="activity-meta">
+            <text class="date-icon">📅</text>
+            <text class="date">{{item.date}} {{item.time}}</text>
+          </view>
+          <view class="activity-meta">
+            <text class="location-icon">📍</text>
+            <text class="location">{{item.location}}</text>
+          </view>
+          <view class="activity-description">{{item.description}}</view>
+          <view class="activity-status">
+            <text class="enrolled-count">已报名 {{item.enrolledCount}} 人</text>
+            <text class="join-btn">立即报名 →</text>
+          </view>
+        </view>
+      </view>
+    </block>
+    
+    <view wx:else class="empty-state">
+      <text class="empty-text">暂无活动</text>
+    </view>
+  </view>
+</view>

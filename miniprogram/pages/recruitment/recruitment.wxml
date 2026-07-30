@@ -1,0 +1,109 @@
+<view class="page-recruitment {{theme === 'dark' ? 'dark-mode' : ''}}">
+  <!-- Hero Banner -->
+  <view class="hero">
+    <image class="hero-logo" src="/images/logo-icon-white.png" mode="aspectFit"></image>
+    <text class="hero-title">成为拾方音乐官方认证主理人</text>
+    <text class="hero-sub">组织属于你的精彩活动 · 连接热爱音乐的人</text>
+    <view class="hero-cta" bindtap="onPrimaryBtn">
+      <text>{{entryStatus === 'approved' ? '进入主理人中心' : (entryStatus === 'pending' ? '查看审核进度' : '立即申请 →')}}</text>
+    </view>
+  </view>
+
+  <scroll-view scroll-y class="body" enhanced show-scrollbar="{{false}}">
+    <!-- Platform Stats -->
+    <view class="section">
+      <view class="stat-row">
+        <view class="stat-item">
+          <text class="stat-num">200+</text>
+          <text class="stat-label">认证主理人</text>
+        </view>
+        <view class="stat-divider"></view>
+        <view class="stat-item">
+          <text class="stat-num">500+</text>
+          <text class="stat-label">已举办活动</text>
+        </view>
+        <view class="stat-divider"></view>
+        <view class="stat-item">
+          <text class="stat-num">10K+</text>
+          <text class="stat-label">累计参与人数</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- Benefits Grid -->
+    <view class="section">
+      <text class="section-title">为什么加入拾方音乐？</text>
+      <view class="benefits-grid">
+        <view class="benefit-card" wx:for="{{benefits}}" wx:key="title">
+          <view class="benefit-icon"><text>{{item.icon}}</text></view>
+          <text class="benefit-title">{{item.title}}</text>
+          <text class="benefit-desc">{{item.desc}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- Featured Organizers -->
+    <view class="section" wx:if="{{featuredOrganizers.length > 0}}">
+      <text class="section-title">优秀主理人</text>
+      <scroll-view scroll-x class="featured-scroll" enhanced show-scrollbar="{{false}}">
+        <view class="featured-card" wx:for="{{featuredOrganizers}}" wx:key="_id">
+          <image class="featured-avatar" src="{{item.avatarUrl || '/images/avatar.png'}}" mode="aspectFill"></image>
+          <text class="featured-name">{{item.nickName || item.realName || '主理人'}}</text>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- Application Flow -->
+    <view class="section">
+      <text class="section-title">申请流程</text>
+      <view class="flow-row">
+        <view class="flow-step">
+          <view class="flow-dot"><text>1</text></view>
+          <text class="flow-title">提交申请</text>
+          <text class="flow-desc">填写资料并提交</text>
+        </view>
+        <view class="flow-line"></view>
+        <view class="flow-step">
+          <view class="flow-dot"><text>2</text></view>
+          <text class="flow-title">平台审核</text>
+          <text class="flow-desc">1~3个工作日</text>
+        </view>
+        <view class="flow-line"></view>
+        <view class="flow-step">
+          <view class="flow-dot"><text>3</text></view>
+          <text class="flow-title">认证通过</text>
+          <text class="flow-desc">获得主理人权限</text>
+        </view>
+        <view class="flow-line"></view>
+        <view class="flow-step">
+          <view class="flow-dot"><text>4</text></view>
+          <text class="flow-title">发布活动</text>
+          <text class="flow-desc">创建你的活动</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- FAQ -->
+    <view class="section">
+      <text class="section-title">常见问题</text>
+      <view class="faq-item" wx:for="{{faqList}}" wx:key="q" data-index="{{index}}" bindtap="toggleFaq">
+        <view class="faq-header">
+          <text class="faq-q">{{item.q}}</text>
+          <text class="faq-arrow {{item.open ? 'open' : ''}}">▾</text>
+        </view>
+        <view class="faq-a" wx:if="{{item.open}}">
+          <text>{{item.a}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="bottom-pad"></view>
+  </scroll-view>
+
+  <!-- Fixed Bottom Button -->
+  <view class="fixed-footer">
+    <button class="primary-btn" bindtap="onPrimaryBtn">
+      {{entryStatus === 'approved' ? '进入主理人中心' : (entryStatus === 'pending' ? '查看审核进度' : '立即申请主理人')}}
+    </button>
+  </view>
+</view>

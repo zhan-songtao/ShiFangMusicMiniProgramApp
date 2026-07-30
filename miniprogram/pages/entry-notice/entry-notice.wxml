@@ -1,0 +1,87 @@
+<view class="page">
+  <view class="header">
+    <view class="back-btn" bindtap="goBack"><text>‹</text></view>
+    <text class="title">入驻认证申请须知</text>
+    <view class="spacer"></view>
+  </view>
+  <scroll-view scroll-y class="body" enhanced show-scrollbar="{{false}}">
+    <view class="card">
+      <text class="h1">拾方音乐 · 主理人/企业入驻认证协议</text>
+      <text class="update">版本生效日期：2026年7月1日</text>
+
+      <view class="divider"></view>
+
+      <text class="h2">一、总则</text>
+      <text class="p">1.1 欢迎申请拾方音乐（以下简称"平台"）主理人或企业入驻认证服务。本协议是申请主体与平台之间关于入驻认证的权利义务约定。</text>
+      <text class="p">1.2 申请主体在提交入驻申请前，请务必审慎阅读、充分理解本协议各条款内容。一旦勾选同意并提交申请，即视为已阅读并同意接受本协议全部条款的约束。</text>
+      <text class="p">1.3 平台有权根据运营需要不时修订本协议，更新后的协议将在平台公示，修订后的协议自公示之日起生效。</text>
+
+      <text class="h2">二、入驻类型与资格</text>
+      <text class="p">2.1 平台提供两种入驻类型：</text>
+      <text class="p">（1）<text class="bold">主理人入驻</text>：面向个人活动组织者、兴趣社群发起人、独立音乐人、街头艺人等个体活动发起者。申请主体须年满18周岁，具有完全民事行为能力。</text>
+      <text class="p">（2）<text class="bold">企业入驻</text>：面向活动策划公司、文化传播机构、俱乐部、社团及其他合法注册的法人或非法人组织。申请主体须持有有效营业执照或同等法律效力的登记证书。</text>
+      <text class="p">2.2 申请主体应具备与所发布活动规模相匹配的组织能力和履约能力。</text>
+
+      <text class="h2">三、申请材料要求</text>
+      <text class="p">3.1 申请主体须按照平台要求如实提交以下材料：</text>
+      <text class="p">（1）真实有效的身份信息（姓名/企业名称）及联系方式；</text>
+      <text class="p">（2）清晰可辨认的头像或企业Logo图片；</text>
+      <text class="p">（3）活动组织能力证明材料，包括但不限于活动招募截图、个人主页截图、往期活动照片等；</text>
+      <text class="p">（4）企业入驻须额外提供营业执照或同等登记证书扫描件。</text>
+      <text class="p">3.2 申请主体承诺所提交的全部材料真实、准确、完整。提供虚假材料的，平台有权拒绝申请或在认证通过后取消认证资格，并保留追究法律责任的权利。</text>
+
+      <text class="h2">四、审核流程</text>
+      <text class="p">4.1 平台在收到完整的入驻申请材料后，原则上于3-7个工作日内完成审核。</text>
+      <text class="p">4.2 审核结果分为三种：审核通过、审核拒绝、需补充材料。</text>
+      <text class="p">4.3 审核通过后，申请主体即获得平台认证主理人或企业标识，享有对应权益。</text>
+      <text class="p">4.4 审核拒绝的，平台将告知拒绝原因，申请主体可根据反馈调整后重新提交。</text>
+
+      <text class="h2">五、认证权益</text>
+      <text class="p">5.1 认证标识：获得专属认证徽章，在平台公开展示，提升活动可信度。</text>
+      <text class="p">5.2 活动发布：可发布更多类型和规模的活动，不受普通用户限制。</text>
+      <text class="p">5.3 报名管理：可查看和管理所发布活动的报名信息及用户数据。</text>
+      <text class="p">5.4 优先推荐：认证活动在平台获得更多曝光和推荐机会。</text>
+      <text class="p">5.5 数据看板：查看活动数据统计与分析（逐步开放）。</text>
+
+      <text class="h2">六、认证义务与规范</text>
+      <text class="p">6.1 认证主理人/企业须保证所发布的活动信息真实、准确、合法，不得发布虚假活动或欺诈信息。</text>
+      <text class="p">6.2 认证主体应妥善管理账号，不得将认证账号出借、转让给第三方使用。</text>
+      <text class="p">6.3 认证主体须遵守平台运营规范及国家相关法律法规，不得利用平台从事违法违规活动。</text>
+      <text class="p">6.4 涉及收费活动的，认证主体须自行依法依规处理票务、收款及税务事宜，平台仅提供信息展示和报名管理服务。</text>
+      <text class="p">6.5 认证主体发布的内容不得侵犯他人知识产权、肖像权、名誉权等合法权益。</text>
+
+      <text class="h2">七、隐私与数据保护</text>
+      <text class="p">7.1 平台对申请主体提交的认证材料严格保密，仅用于入驻审核及后续认证管理，不会向第三方披露。</text>
+      <text class="p">7.2 申请主体通过平台获取的用户报名信息，仅限用于该次活动的组织与管理，不得用于其他目的或向第三方提供。</text>
+      <text class="p">7.3 平台将按照《隐私政策》的要求处理所有个人信息。</text>
+
+      <text class="h2">八、认证管理</text>
+      <text class="p">8.1 平台有权对已认证主理人/企业进行定期或不定期复核。</text>
+      <text class="p">8.2 出现以下情形之一的，平台有权暂停或取消认证资格：</text>
+      <text class="p">（1）认证材料存在虚假或失效；</text>
+      <text class="p">（2）违反本协议或平台运营规范；</text>
+      <text class="p">（3）发布的活动存在严重质量问题或被多次投诉；</text>
+      <text class="p">（4）账号连续180天未发布任何活动。</text>
+      <text class="p">8.3 认证被取消后，可重新提交申请，平台根据实际情况决定是否重新认证。</text>
+
+      <text class="h2">九、免责声明</text>
+      <text class="p">9.1 平台作为信息中介服务平台，不对认证主体发布的活动内容、质量及履约情况承担保证责任。</text>
+      <text class="p">9.2 因不可抗力、系统维护、第三方原因等导致的服务中断，平台不承担责任。</text>
+
+      <text class="h2">十、争议解决</text>
+      <text class="p">10.1 本协议的订立、履行及争议解决均适用中华人民共和国法律。</text>
+      <text class="p">10.2 因本协议产生的争议，双方应友好协商解决；协商不成的，任何一方可向平台运营主体所在地有管辖权的人民法院提起诉讼。</text>
+
+      <view class="divider"></view>
+
+      <text class="h2">联系方式</text>
+      <text class="p">如有疑问，请通过小程序内"联系我们"或发送邮件至官方邮箱联系平台运营团队。</text>
+
+      <view class="confirm-section">
+        <text class="confirm-text">我已阅读并理解以上全部条款</text>
+        <button class="confirm-btn" bindtap="goBack">返回申请</button>
+      </view>
+    </view>
+    <view class="bottom-pad"></view>
+  </scroll-view>
+</view>
