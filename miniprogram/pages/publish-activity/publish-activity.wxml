@@ -24,8 +24,12 @@
       </view>
       <view class="field"><text class="label">活动类型</text>
         <picker value="{{typeIndex}}" range="{{typeOptions}}" bindchange="onTypeChange">
-          <view class="picker-val">{{typeOptions[typeIndex]}}</view>
+          <view class="picker-val">{{typeIndex < 4 ? typeOptions[typeIndex] : '自定义（输入）'}}</view>
         </picker>
+        <view wx:if="{{typeIndex === 4}}" class="custom-type-wrap">
+          <input class="input custom-type-input {{customTypeError ? 'input-error' : ''}}" placeholder="请输入活动类型（如：爵士之夜）" value="{{customType}}" bindinput="onCustomTypeInput" maxlength="20"/>
+          <text wx:if="{{customTypeError}}" class="field-error-msg">请输入自定义活动类型（最多20个字符）</text>
+        </view>
       </view>
       <view class="field"><text class="label">活动简介</text><textarea class="textarea" placeholder="简要介绍活动内容" value="{{form.description}}" data-field="description" bindinput="onInput"/></view>
     </view>
@@ -112,7 +116,7 @@
         <image class="pv-cover" src="{{form.cover || '/images/logo.png'}}" mode="aspectFill"/>
         <text class="pv-title">{{form.title || '未填写'}}</text>
         <text class="pv-meta">{{form.date}} {{form.time}}-{{form.endTime}} · {{form.location || '未填写'}}</text>
-        <text class="pv-type">{{typeOptions[typeIndex]}}</text>
+        <text class="pv-type">{{typeIndex < 4 ? typeOptions[typeIndex] : (form.typeName || '未填写')}}</text>
         <view class="pv-regmode">{{regModeOptions[regModeIndex].label}}</view>
         <text class="pv-desc">{{form.description || '未填写简介'}}</text>
       </view>

@@ -38,7 +38,7 @@
         <image class="c-avatar" src="{{item.userInfo.avatarUrl || '/images/logo.png'}}" mode="aspectFill"/>
         <view class="c-info">
           <text class="c-name">{{activeTab==='realname'?item.realName:activeTab==='activity'?item.title:item.name}}</text>
-          <text class="c-sub">{{activeTab==='activity'?(item.location||'')+' · '+(item.date||''):(item.openid||item.uid||'')+' · '+(item.submitTime||item.createTime)}}</text>
+          <text class="c-sub">{{activeTab==='activity'?((item.typeName||item.typeCategory||item.type||'未分类')+' · '+(item.location||'')+' · '+(item.date||'')):(item.openid||item.uid||'')+' · '+(item.submitTime||item.createTime)}}</text>
         </view>
       </view>
       <view class="c-status {{item.auditStatus||item.status}}">{{(item.auditStatus||item.status)==='pending'?'待审核':(item.auditStatus||item.status)==='approved'?'已通过':(item.auditStatus||item.status)==='rejected'?'已驳回':(item.auditStatus||item.status)==='banned'?'已禁止':(item.auditStatus||item.status)}}</view>

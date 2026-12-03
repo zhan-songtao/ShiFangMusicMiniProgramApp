@@ -83,7 +83,7 @@
               </view>
               <view class="card-brand {{item.isOwn ? 'own' : ''}}" wx:if="{{item.organizer}}">{{item.organizer}}</view>
               <view class="card-type-tag" wx:if="{{item.type}}">
-                <text>{{typeMap[item.type] || item.type}}</text>
+                <text>{{item.typeDisplay || '未分类'}}</text>
               </view>
             </view>
           </view>
@@ -116,7 +116,7 @@
                 <text class="enrolled-label">人已报名</text>
               </view>
               <view class="card-type-tag" wx:if="{{item.type}}">
-                <text>{{typeMap[item.type] || item.type}}</text>
+                <text>{{item.typeDisplay || '未分类'}}</text>
               </view>
             </view>
           </view>

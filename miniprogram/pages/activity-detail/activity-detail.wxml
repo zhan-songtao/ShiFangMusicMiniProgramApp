@@ -23,7 +23,7 @@
       <view class="title-block">
         <text class="title">{{activity.title}}</text>
         <view class="title-meta">
-          <text class="subtitle">{{typeMap[activity.type] || '未分类'}}</text>
+          <text class="subtitle">{{activity.typeName || typeMap[activity.type] || '未分类'}}</text>
           <view class="detail-brand" wx:if="{{activity.organizer}}">🎵 {{activity.organizer}}</view>
         </view>
       </view>
@@ -46,7 +46,7 @@
         </view>
         <view class="info-row">
           <text class="row-label">活动类型</text>
-          <text class="row-val accent">{{typeMap[activity.type] || '未分类'}}</text>
+          <text class="row-val accent">{{activity.typeName || typeMap[activity.type] || '未分类'}}</text>
         </view>
         <view class="info-row">
           <text class="row-label">已报名</text>

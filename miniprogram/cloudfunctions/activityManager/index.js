@@ -101,9 +101,13 @@ async function getActivityList(params) {
     whereConditions.status = 'active';
   }
   
-  // 如果指定了类型，并且类型不为空字符串，则按类型筛选
+  // 按活动分类筛选 (新版typeCategory优先，兼容旧版type字段)
   if (type && type !== '') {
-    whereConditions.type = type;
+    var _ = db.command;
+    whereConditions = _.and([
+      whereConditions,
+      _.or([{ typeCategory: type }, { type: type }])
+    ]);
   }
   
   // 如果有搜索关键词，则添加搜索条件

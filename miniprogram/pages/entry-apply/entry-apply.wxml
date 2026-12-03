@@ -50,10 +50,10 @@
     </view>
 
     <!-- Module 3: Proof images -->
-    <view class="section">
-      <text class="sec-title">活动组织能力证明</text>
-      <view class="card">
-        <text class="proof-hint">上传活动招募截图、个人主页截图等（最多9张）</text>
+    <view class="section" id="proofSection">
+      <text class="sec-title"><text class="req">*</text> 活动组织能力证明</text>
+      <view class="card {{proofError ? 'card-error' : ''}}">
+        <text class="proof-hint">上传活动海报、现场照片、策划方案等（最多9张）</text>
         <view class="proof-grid">
           <view class="proof-img" wx:for="{{form.proofImages}}" wx:key="index">
             <image src="{{item}}" mode="aspectFill"/>
@@ -64,6 +64,7 @@
             <text class="add-text">{{form.proofImages.length}}/9</text>
           </view>
         </view>
+        <text class="proof-error-msg" wx:if="{{proofError}}">请上传活动组织能力证明</text>
       </view>
     </view>
 

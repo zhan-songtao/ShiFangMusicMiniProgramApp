@@ -2,7 +2,7 @@ Page({
   data: {
     step: 1,
     form: {
-      title: '', cover: '', type: 'street-busking', description: '',
+      title: '', cover: '', typeCategory: 'BUSKING', typeName: '街头BUSKING', description: '',
       date: '', time: '', endTime: '', location: '', latitude: '', longitude: '',
       maxParticipants: '', organizer: '拾方音乐', contact: '', phone: '',
       registrationMode: 'free', regPrice: '', regLink: '', regWechat: '', regPhone: '', regNote: '',
@@ -21,9 +21,11 @@ Page({
       { value: 'custom', label: '自定义' }
     ],
     regModeIndex: 0,
-    typeOptions: ['街头BUSKING', '专题歌会', 'MINIPARTY', '节日特别篇'],
-    typeValues: ['street-busking', 'special-concert', 'mini-party', 'holiday-special'],
-    typeIndex: 0,
+    typeOptions: ['专题歌会', '街头BUSKING', 'MINIPARTY', '节日特别篇', '自定义（输入）'],
+    typeCategories: ['SONG_SESSION', 'BUSKING', 'MINI_PARTY', 'FESTIVAL', 'OTHER'],
+    customType: '',
+    customTypeError: false,
+    typeIndex: 1,
     submitting: false,
     phoneValid: false, phoneHint: '',
     showDeleteConfirm: false,
@@ -41,7 +43,6 @@ Page({
         success: function(r) {
           if (r.confirm) {
             var f = draft.form;
-            // Ensure new fields have defaults
             if (!f.registrationMode) f.registrationMode = 'free';
             if (!f.regPrice) f.regPrice = '';
             if (!f.regLink) f.regLink = '';
@@ -49,8 +50,20 @@ Page({
             if (!f.regPhone) f.regPhone = '';
             if (!f.regNote) f.regNote = '';
             if (!f.endTime) f.endTime = '';
+            // Backward compat: migrate old type to new category+name
+            if (!f.typeCategory) {
+              var oldType = f.type || '';
+              var catMap = { 'special-concert': 'SONG_SESSION', 'street-busking': 'BUSKING', 'mini-party': 'MINI_PARTY', 'holiday-special': 'FESTIVAL', 'other': 'OTHER' };
+              f.typeCategory = catMap[oldType] || 'OTHER';
+              if (f.typeCategory === 'OTHER' && oldType && oldType !== 'other') f.typeName = oldType;
+              else if (!f.typeName) f.typeName = self.data.typeOptions[self.data.typeCategories.indexOf(f.typeCategory)] || f.typeCategory;
+            }
+            var catIdx = self.data.typeCategories.indexOf(f.typeCategory);
+            var tIdx = catIdx >= 0 && catIdx < 4 ? catIdx : 4;
+            // Show custom type if OTHER
+            if (f.typeCategory === 'OTHER' && f.typeName) self.data.customType = f.typeName;
             var modeIdx = self.data.regModeOptions.findIndex(function(o) { return o.value === f.registrationMode; });
-            self.setData({ form: f, step: draft.step || 1, draftId: draft._id || '', typeIndex: draft.typeIndex || 0, regModeIndex: modeIdx >= 0 ? modeIdx : 0 });
+            self.setData({ form: f, step: draft.step || 1, draftId: draft._id || '', typeIndex: tIdx, regModeIndex: modeIdx >= 0 ? modeIdx : 0 });
           }
           else { wx.removeStorageSync('activityDraft'); }
         }
@@ -72,7 +85,26 @@ Page({
 
   // Input handlers
   onInput: function(e) { var f = e.currentTarget.dataset.field; this.setData({ ['form.' + f]: e.detail.value }, this.markDirty); },
-  onTypeChange: function(e) { this.setData({ typeIndex: e.detail.value, 'form.type': this.data.typeValues[e.detail.value] }, this.markDirty); },
+  onTypeChange: function(e) {
+    var idx = parseInt(e.detail.value);
+    var category = this.data.typeCategories[idx] || 'OTHER';
+    var name = category === 'OTHER' ? '' : this.data.typeOptions[idx];
+    var data = { typeIndex: idx, 'form.typeCategory': category, 'form.typeName': name, customTypeError: false };
+    if (category !== 'OTHER') data.customType = '';
+    this.setData(data, this.markDirty);
+  },
+  onCustomTypeInput: function(e) {
+    var v = (e.detail.value || '').trim();
+    this.setData({ customType: v, 'form.typeName': v, customTypeError: false }, this.markDirty);
+  },
+
+  // Validate custom tag
+  validateCustomType: function(v) {
+    if (!v || !v.trim()) return '请输入自定义活动标签';
+    if (v.trim().length > 20) return '活动标签最多20个字符';
+    if (/[<>\"\'\\\/]/.test(v)) return '活动标签包含非法字符';
+    return null;
+  },
   onDateChange: function(e) { this.setData({ 'form.date': e.detail.value }, this.markDirty); },
   onTimeChange: function(e) { this.setData({ 'form.time': e.detail.value }, this.markDirty); },
   onEndTimeChange: function(e) { this.setData({ 'form.endTime': e.detail.value }, this.markDirty); },
@@ -139,6 +171,11 @@ Page({
     if (s === 1) {
       if (!f.title) { wx.showToast({title:'请输入活动名称',icon:'none'}); return; }
       if (!f.cover) { wx.showToast({title:'请上传活动封面',icon:'none'}); return; }
+      if (f.typeCategory === 'OTHER') {
+        var ctErr = this.validateCustomType(f.typeName || this.data.customType);
+        if (ctErr) { this.setData({ customTypeError: true }); wx.showToast({title: ctErr, icon:'none'}); return; }
+        f.typeName = (this.data.customType || f.typeName || '').trim();
+      }
     }
     if (s === 2) {
       if (!f.date) { wx.showToast({title:'请选择活动日期',icon:'none'}); return; }
@@ -224,7 +261,9 @@ Page({
       var cleanPhone = (f.phone || '').replace(/\D/g, '');
       var openid = wx.getStorageSync('openid') || '';
       wx.cloud.callFunction({ name: 'activityManager', data: { action: 'create', data: {
-        title: f.title, image: f.cover, type: f.type, description: f.description,
+        title: f.title, image: f.cover,
+        type: f.typeCategory, typeCategory: f.typeCategory, typeName: f.typeName || f.typeCategory,
+        description: f.description,
         date: f.date, time: f.time, endTime: f.endTime, location: f.location,
         latitude: f.latitude || '', longitude: f.longitude || '',
         maxParticipants: f.maxParticipants ? parseInt(f.maxParticipants) : null,

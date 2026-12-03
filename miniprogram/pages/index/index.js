@@ -7,17 +7,20 @@ Page({
   data: {
     searchKeyword: '',
     currentTab: '全部',
-    tabs: ['全部', '专题歌会', '街头BUSKING', 'MINIPARTY', '节日特别篇'],
-    typeMap: {
+    tabs: ['全部', '专题歌会', '街头BUSKING', 'MINIPARTY', '节日特别篇', '其它'],
+    categoryMap: {
       '全部': '',
-      '专题歌会': 'special-concert',
-      '街头BUSKING': 'street-busking',
-      'MINIPARTY': 'mini-party',
-      '节日特别篇': 'holiday-special',
-      'special-concert': '专题歌会',
-      'street-busking': '街头BUSKING',
-      'mini-party': 'MINIPARTY',
-      'holiday-special': '节日特别篇'
+      '专题歌会': 'SONG_SESSION',
+      '街头BUSKING': 'BUSKING',
+      'MINIPARTY': 'MINI_PARTY',
+      '节日特别篇': 'FESTIVAL',
+      '其它': 'OTHER'
+    },
+    typeNameMap: {
+      'SONG_SESSION': '专题歌会', 'BUSKING': '街头BUSKING',
+      'MINI_PARTY': 'MINIPARTY', 'FESTIVAL': '节日特别篇', 'OTHER': '其它'
+    },
+    typeMap: {
     },
     activities: [],
     upcomingActivities: [],
@@ -97,6 +100,7 @@ Page({
 
   // 加载活动列表
   loadActivities: async function(reset = false) {
+    var self = this;
     if (reset) {
       this.setData({
         page: 1,
@@ -114,8 +118,7 @@ Page({
     const page = reset ? 1 : this.data.page;
     const pageSize = this.data.pageSize;
     const keyword = this.data.searchKeyword || '';
-    // 使用typeMap将显示文本转换为后端需要的type值
-    const type = this.data.typeMap[this.data.currentTab] || '';
+    const type = this.data.categoryMap[this.data.currentTab] || '';
 
     wx.showLoading({
       title: '加载中...',
@@ -201,6 +204,8 @@ Page({
           }
           
           var myOpenid = wx.getStorageSync('openid') || '';
+          var typeNameMap = self.data.typeNameMap;
+          var typeDisplay = activity.typeName || typeNameMap[activity.type] || activity.type || '未分类';
           return {
             ...activity,
             formattedDate: formattedDate,
@@ -211,7 +216,8 @@ Page({
             enrolledCount: activity.enrolledCount || 0,
             image: safeImage,
             organizer: activity.organizer || '拾方音乐',
-            isOwn: activity.creatorOpenid === myOpenid
+            isOwn: activity.creatorOpenid === myOpenid,
+            typeDisplay: typeDisplay
           };
         } catch (itemError) {
           console.error('处理活动数据时出错:', itemError, activity);
@@ -416,7 +422,8 @@ Page({
       'special-concert': '专题歌会',
       'street-busking': '街头BUSKING',
       'mini-party': 'MINIPARTY',
-      'holiday-special': '节日特别篇'
+      'holiday-special': '节日特别篇',
+      'other': '其它'
     };
     const tab = typeToTab[this.data.currentFilterType] || '全部';
     this.setData({

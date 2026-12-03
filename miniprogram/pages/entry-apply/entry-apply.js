@@ -3,7 +3,8 @@ Page({
     entryType: 'host',
     form: { avatar: '', name: '', intro: '', bankHolder: '', bankAccount: '', bankName: '', proofImages: [] },
     agreed: false,
-    canSubmit: false
+    canSubmit: false,
+    proofError: false
   },
 
   onLoad: function(opts) {
@@ -37,8 +38,8 @@ Page({
   saveDraft: function() {
     var f = this.data.form;
     var hasData = f.avatar || f.name || f.intro || f.bankHolder || f.bankAccount || f.bankName || f.proofImages.length > 0;
-    if (hasData && !this.data.canSubmit) {
-      wx.setStorageSync('entryDraft', { form: f, agreed: this.data.agreed });
+    if (hasData) {
+      wx.setStorageSync('entryDraft', { form: f, agreed: this.data.agreed, saveTime: new Date().toLocaleString() });
     }
   },
 
@@ -94,13 +95,20 @@ Page({
     var ok = f.avatar && f.name &&
              f.bankHolder && f.bankAccount && f.bankName &&
              f.proofImages.length > 0 && this.data.agreed;
-    this.setData({ canSubmit: ok });
+    this.setData({ canSubmit: ok, proofError: f.proofImages.length === 0 && this.data.proofError });
   },
 
   submit: async function() {
+    var f = this.data.form;
+    // Check proof images explicitly
+    if (!f.proofImages || f.proofImages.length === 0) {
+      this.setData({ proofError: true });
+      wx.showToast({ title: '请上传活动组织能力证明', icon: 'none' });
+      return;
+    }
+    this.setData({ proofError: false });
     if (!this.data.canSubmit) return;
     // 格式校验
-    var f = this.data.form;
     if (!/^\d{16,19}$/.test(f.bankAccount)) {
       wx.showToast({ title: '银行卡号格式不正确', icon: 'none' }); return;
     }
